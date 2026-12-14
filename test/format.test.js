@@ -115,3 +115,11 @@ test('ordinals', () => {
   assert.equal(F.ordinal(159), '159th');
   assert.equal(F.ordinal(1003), '1,003rd');
 });
+
+test('download file names keep only safe characters', () => {
+  assert.equal(F.fileSlug('bonk'), 'bonk');
+  assert.equal(F.fileSlug('../../Evil<img>.exe\r\n'), 'evilimgexe');
+  assert.equal(F.fileSlug('💀'), 'coin');
+  assert.equal(F.fileSlug(undefined), 'coin');
+  assert.equal(F.fileSlug('x'.repeat(200)).length, 60);
+});

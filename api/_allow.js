@@ -17,6 +17,10 @@ const addrList = (max) => (v) => {
   return parts.length >= 1 && parts.length <= max && parts.every((p) => B58.test(p));
 };
 
+// Other CoinGecko endpoints that would fit the /coins/{id} shape. They are not coins.
+const NOT_COIN_IDS = new Set(['list', 'markets', 'categories', 'top_gainers_losers']);
+const realCoin = (path) => !NOT_COIN_IDS.has(path.split('/')[2]);
+
 const MIN = 60;
 
 // kind "cg" goes to CoinGecko's main API, "onchain" to its onchain (GeckoTerminal) data.
@@ -40,6 +44,7 @@ const ROUTES = [
   {
     re: /^\/coins\/[a-z0-9][a-z0-9._-]{0,99}$/,
     kind: 'cg',
+    check: realCoin,
     ttl: 2 * MIN,
     params: {},
     fixed: {
@@ -53,6 +58,7 @@ const ROUTES = [
   {
     re: /^\/coins\/[a-z0-9][a-z0-9._-]{0,99}\/market_chart$/,
     kind: 'cg',
+    check: realCoin,
     ttl: 60 * MIN,
     params: { vs_currency: oneOf('usd'), days: oneOf('max', '365', '90') },
     required: ['vs_currency', 'days'],
@@ -110,7 +116,7 @@ export function resolveRequest(path, query) {
   const out = new URLSearchParams();
   for (const [name, value] of query.entries()) {
     if (name === 'p') continue;
-    const ok = route.params[name];
+    const ok = Object.hasOwn(route.params, name) ? route.params[name] : null; // not inherited keys such as "constructor"
     if (!ok || !ok(value)) return refuse(400, 'bad_param', `The "${name}" value is not accepted.`);
     if (out.has(name)) return refuse(400, 'bad_param', `The "${name}" value was sent twice.`);
     out.set(name, value);

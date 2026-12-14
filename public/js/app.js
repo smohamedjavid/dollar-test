@@ -592,7 +592,7 @@ async function savePicture() {
     await drawShareCard();
     const blob = await canvasToBlob($('card'));
     const url = URL.createObjectURL(blob);
-    const a = h('a', { href: url, download: `dollar-test-${(M.coin.id || M.coin.symbol || 'coin').toString().toLowerCase()}.png` });
+    const a = h('a', { href: url, download: `dollar-test-${F.fileSlug(M.coin.id || M.coin.symbol)}.png` });
     document.body.append(a);
     a.click();
     a.remove();

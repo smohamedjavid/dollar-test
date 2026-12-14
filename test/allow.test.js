@@ -58,3 +58,24 @@ test('multi lookups stop at 30 addresses', () => {
   assert.equal(ok(`/onchain/networks/solana/tokens/multi/${thirty}`).ok, true);
   assert.equal(ok('/onchain/networks/solana/tokens/multi/short').ok, false);
 });
+
+test('other /coins endpoints cannot pass as a coin id', () => {
+  for (const p of ['/coins/list', '/coins/categories', '/coins/top_gainers_losers', '/coins/list/market_chart']) {
+    assert.equal(ok(p).ok, false, p);
+    assert.equal(ok(p, 'vs_currency=usd&days=max').ok, false, p);
+  }
+  assert.equal(ok('/coins/bonk').ok, true);
+});
+
+test('inherited object keys are not parameter rules', () => {
+  for (const k of ['constructor', 'toString', '__proto__', 'hasOwnProperty', 'valueOf']) {
+    assert.equal(ok('/global', `${k}=x`).ok, false, k);
+    assert.equal(ok('/coins/bonk', `${k}=x`).ok, false, k);
+  }
+});
+
+test('encoded, smuggled and absolute paths are refused', () => {
+  for (const p of ['/coins/bonk%2f..', '/coins/bonk?x=1', '/coins/bonk#x', '/coins/bonk\n', '/coins/%2e%2e', '/coins/a@evil.example', 'https://evil.example/global', '//evil.example/global', '/global/']) {
+    assert.equal(ok(p).ok, false, p);
+  }
+});

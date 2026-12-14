@@ -255,3 +255,9 @@ export function ordinal(n) {
   const suffix = { 1: 'st', 2: 'nd', 3: 'rd' }[i % 10] || 'th';
   return `${groupInt(i)}${suffix}`;
 }
+
+// A safe piece of a download file name: lower-case letters, digits and dashes only.
+export function fileSlug(s, fallback = 'coin') {
+  const out = String(s ?? '').toLowerCase().replace(/[^a-z0-9-]+/g, '').slice(0, 60);
+  return out || fallback;
+}
