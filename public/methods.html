@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the numbers work. Dollar Test</title>
+<meta name="description" content="Every formula, source and estimate behind Dollar Test, and what the numbers cannot tell you. Data by CoinGecko API.">
+<meta name="theme-color" content="#EEF3E6">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/methods.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="sheet">
+  <div class="band" aria-hidden="true"></div>
+  <header class="mast">
+    <a class="wordmark" href="/">Dollar Test</a>
+    <a class="mast-link" href="/">Back to the test</a>
+  </header>
+
+  <main id="main" class="prose">
+    <h1>How the numbers work</h1>
+    <p class="lede">Dollar Test does arithmetic on public numbers. It does not predict anything and it is not advice. Here is every step, every source, and every guess, so you can check us.</p>
+
+    <h2 id="idea">The idea</h2>
+    <p>A coin that costs a fraction of a cent looks like it has room to grow. But a price on its own says nothing about size. What counts is price times the number of coins. That is the coin's <strong>market size</strong>. To cost one dollar, a coin with trillions of units has to be worth trillions of dollars in total. We work that number out and put it next to sizes you know.</p>
+
+    <h2 id="formulas">The formulas</h2>
+    <h3>The test</h3>
+    <span class="formula">size today = price today x coins in circulation<br>times needed = target price / price today<br>size at target = size today x times needed</span>
+    <p>We use CoinGecko's own market size when it has one, and take the coin count as that size divided by the price, so the two always agree. If CoinGecko gives no market size, we use price times circulating supply, and failing that, price times total supply, and we say so on the page.</p>
+
+    <h3>The verdict</h3>
+    <p>We compare the size at target with these references, from smallest to largest. The stamp names the largest one the size reaches or passes.</p>
+    <table>
+      <thead><tr><th>Stamp</th><th>When the size at target is at least</th></tr></thead>
+      <tbody>
+        <tr><td>Already there</td><td>The price today is at or above the target</td></tr>
+        <tr><td>Grow N times</td><td>Below Solana. We name the listed coin nearest in size, or count how many of the top 250 it would pass.</td></tr>
+        <tr><td>Bigger than Solana</td><td>Solana's size today</td></tr>
+        <tr><td>Bigger than Ethereum</td><td>Ethereum's size today</td></tr>
+        <tr><td>Bigger than Bitcoin</td><td>Bitcoin's size today</td></tr>
+        <tr><td>Bigger than all crypto</td><td>The total size of every coin, from CoinGecko's global figure</td></tr>
+        <tr><td>Bigger than all gold</td><td>All the gold ever mined, an estimate (below)</td></tr>
+        <tr><td>More than all money</td><td>All the money in the world, an estimate (below)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>The default target</h3>
+    <p>One unit of the chosen currency. If the coin already trades at or above it, the next power of ten (10, 100, 1,000 and so on). You can type any price, or slide it. Changing the currency resets the target.</p>
+
+    <h3>The ladder</h3>
+    <span class="formula">bar length = (log10(size) - lowest step) / (highest step - lowest step)</span>
+    <p>Every bar sits on one log scale. Each step along the scale is 10 times bigger than the one before. That lets a coin worth millions and the whole world's money share one picture, but it means bar length shows how many zeros a number has, not how much. A bar twice as long is not twice as big. It is far bigger.</p>
+
+    <h3>Name your price</h3>
+    <p>The slider runs on the same kind of scale: each equal move multiplies the price by the same amount. Near whole powers of ten it snaps so you can land on exactly 1 or 100.</p>
+
+    <h3>Priced like</h3>
+    <span class="formula">price of A if as big as B = size of B / coins of A</span>
+
+    <h3>Not out yet</h3>
+    <span class="formula">share out = coins in circulation / coins that will exist<br>size counting all = price x coins that will exist</span>
+    <p>"Coins that will exist" is CoinGecko's maximum supply if it has one, otherwise its total supply. A total supply is not a promise that no more will be made. The page says which of the two it used.</p>
+
+    <h3>Burn math</h3>
+    <span class="formula">share destroyed = 1 - price today / target<br>coins left = coins today x price today / target</span>
+    <p>This holds the coin's total size fixed while coins are destroyed. In real life, destroying coins does not make the rest worth more by itself. It is a thought experiment about how big the gap is.</p>
+
+    <h3>Time math</h3>
+    <span class="formula">months = ln(times needed) / ln(1 + monthly growth)</span>
+    <p>You choose the monthly growth. We also look at the coin's daily price history and find its best 30 days ever:</p>
+    <span class="formula">best 30 days = largest (price at day d+30) / (price at day d)<br>months in a row = ceil(ln(times needed) / ln(best 30 days))</span>
+    <p>The best month is measured in US dollars and is the same in any currency. A coin's best month is usually a single burst when it was tiny. It is a record, not a rate.</p>
+
+    <h3>Wallet check</h3>
+    <p>For a public Solana address we ask a Solana RPC node for its SOL balance (<code>getBalance</code>) and the token accounts it owns (<code>getTokenAccountsByOwner</code>, once for each of the two token programs), add up balances by token, price them in batches of 30 with CoinGecko's onchain data, and run the test on each at its default target. Tokens with no price are counted but not tested. Native SOL is shown first and tested against Solana's CoinGecko price.</p>
+
+    <h2 id="sources">Sources</h2>
+    <p>All market data is <strong>Data by CoinGecko API</strong>. Calls go through our own server, which holds the key. Your browser never sees it.</p>
+    <table>
+      <thead><tr><th>CoinGecko endpoint</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td><code>/search</code></td><td>Finding a coin by name</td></tr>
+        <tr><td><code>/coins/{id}</code></td><td>Price, market size, circulating, total and maximum supply, rank, Solana address</td></tr>
+        <tr><td><code>/coins/{id}/market_chart</code></td><td>Daily price history for the best 30 days</td></tr>
+        <tr><td><code>/coins/markets</code></td><td>Top 250 coins in your currency: Solana, Ethereum, Bitcoin, the mid-size coin, the coin nearest in size; PAX Gold for the gold price; the second coin in Priced like</td></tr>
+        <tr><td><code>/onchain/networks/solana/trending_pools</code></td><td>The row of tokens trading on Solana right now on the first screen</td></tr>
+        <tr><td><code>/global</code></td><td>The size of all crypto together, in every currency; also used to convert dollars to your currency</td></tr>
+        <tr><td><code>/onchain/networks/solana/tokens/{address}</code> and <code>/multi/</code></td><td>Price, size and supply for tokens by Solana address, including tokens not on the coin list</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="estimates">Estimates, with dates</h2>
+    <p>Two of the references are not live data. They are estimates, labelled as such wherever they appear.</p>
+    <table>
+      <thead><tr><th>Reference</th><th>How we make it</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>All the gold ever mined</td>
+          <td>The live price of one PAX Gold token (a token backed by one troy ounce of gold, priced by CoinGecko) times about <span id="m-gold-oz">6.95 billion</span> troy ounces. That ounce count is an estimate of all the gold above ground, from World Gold Council figures for the end of <span id="m-gold-year">2024</span> (about 216,000 tonnes). Gold that has been lost is not subtracted, and nobody knows it exactly.</td>
+        </tr>
+        <tr>
+          <td>All the money in the world</td>
+          <td>A fixed figure of about <span id="m-money">$110 trillion</span>, for <span id="m-money-year">2024</span>. It stands for "broad money": cash plus bank deposits, added up across countries. Published totals fall roughly between 100 and 120 trillion dollars depending on who counts and how, so this is a round middle value. We convert it to your currency at today's rate. It does not update by itself.</td>
+        </tr>
+        <tr><td>A mid-size coin</td><td>The coin ranked <span id="m-mid">100th</span> by size on CoinGecko today. Live.</td></tr>
+        <tr><td>All crypto together</td><td>CoinGecko's global total market size, in the chosen currency. Live.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="currency">Currencies</h2>
+    <p>US dollar (the default), Indian rupee, Nigerian naira, euro, British pound, Brazilian real, Indonesian rupiah, Philippine peso, Turkish lira and Vietnamese dong. Prices and sizes come from CoinGecko in that currency. For tokens that only have onchain prices in dollars, we convert using the ratio of CoinGecko's global size in your currency to the same in dollars. Big numbers are written in English words (million, billion, trillion) in every currency.</p>
+
+    <h2 id="limits">What these numbers cannot tell you</h2>
+    <ul>
+      <li><strong>Market size is not money put in.</strong> It is the last price times the number of coins. If you could sell all of a coin at once, you would not get that much. For small coins you would get far less.</li>
+      <li><strong>Supply figures can be wrong for small tokens.</strong> Projects report their own numbers, and some count locked, lost or team-held coins. A wrong coin count gives a wrong size.</li>
+      <li><strong>The references move.</strong> Crypto sizes change by the minute. Gold and money are yearly estimates.</li>
+      <li><strong>A coin with no listed size</strong> may show its fully diluted value (price times every coin that exists), and the page says so.</li>
+      <li><strong>The answer is arithmetic.</strong> A coin can be bigger than the world's money on paper because its price is set by tiny trades. That is a reason to be careful, not a forecast in either direction.</li>
+      <li><strong>Nothing here is advice.</strong> We never say what to buy, sell or hold.</li>
+    </ul>
+
+    <h2 id="privacy">Your data</h2>
+    <p>We do not run analytics, set cookies or load anything from other sites except coin pictures from CoinGecko. The wallet check takes a public address only. The page refuses anything that looks like a seed phrase or a private key, clears it, and sends nothing. The share picture is drawn on your device.</p>
+  </main>
+
+  <footer class="foot">
+    <div class="band" aria-hidden="true"></div>
+    <p class="cg">Data by CoinGecko API</p>
+    <p><a href="/">Back to the test</a></p>
+  </footer>
+</div>
+</body>
+</html>
