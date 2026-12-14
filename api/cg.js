@@ -1,7 +1,7 @@
 // Server-side proxy to CoinGecko. The key stays here, in the environment.
 // GET only, strict allowlist (see _allow.js), cached in memory, rate guarded.
 import { resolveRequest } from './_allow.js';
-import { createGuard, clientIp, sendJson, sendError } from './_guard.js';
+import { createGuard, clientIp, sendJson, sendError, takeUpstreamBudget, BUSY_MESSAGE } from './_guard.js';
 
 const PRO = 'https://pro-api.coingecko.com/api/v3';
 const PUBLIC = 'https://api.coingecko.com/api/v3';
@@ -86,6 +86,11 @@ export default async function handler(req, res) {
 
     let pending = inflight.get(up.url);
     if (!pending) {
+      const wait = takeUpstreamBudget();
+      if (wait) {
+        if (hit && hit.status === 200) return sendJson(res, 200, hit.body, { 'Cache-Control': 'no-store', 'X-Cache': 'stale' });
+        return sendError(res, 503, 'busy', BUSY_MESSAGE, { 'Retry-After': String(wait) });
+      }
       pending = fetchUpstream(up.url, up.headers).finally(() => inflight.delete(up.url));
       inflight.set(up.url, pending);
     }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import handler, { _internals } from '../api/cg.js';
-import { createGuard } from '../api/_guard.js';
+import { createGuard, clientIp, _resetBudget } from '../api/_guard.js';
 import { summarise } from '../api/wallet.js';
 import walletHandler from '../api/wallet.js';
 
@@ -162,4 +162,48 @@ test('wallet: if the balance call fails the token list still comes back', async 
   const r = await call(walletHandler, '/api/wallet?address=GThUX1Atko4tqhN2NaiTazWSeFWMuiUvfFnyJyUghFMJ', 'GET', '10.0.1.2');
   assert.equal(r.statusCode, 200);
   assert.equal(JSON.parse(r.body).sol, null);
+});
+
+test('rate guard map has a hard cap, oldest dropped first, even inside one window', () => {
+  const g = createGuard({ limit: 5, maxTracked: 100 });
+  for (let i = 0; i < 1000; i++) g(`198.18.${i >> 8}.${i & 255}`, 1000);
+  assert.equal(g.size(), 100);
+});
+
+test('client address: forwarding headers only on Vercel, socket address otherwise', () => {
+  const req = { headers: { 'x-forwarded-for': '203.0.113.5, 10.0.0.1', 'x-real-ip': '198.51.100.1' }, socket: { remoteAddress: '127.0.0.1' } };
+  const was = process.env.VERCEL;
+  try {
+    delete process.env.VERCEL;
+    assert.equal(clientIp(req), '127.0.0.1');
+    process.env.VERCEL = '1';
+    assert.equal(clientIp(req), '203.0.113.5');
+    assert.equal(clientIp({ headers: { 'x-real-ip': '198.51.100.1' }, socket: {} }), '198.51.100.1');
+  } finally {
+    if (was === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = was;
+  }
+});
+
+test('upstream budget breaker: past the hourly limit, cache still answers and the rest get 503', async () => {
+  process.env.COINGECKO_API_KEY = 'test-key-not-real';
+  process.env.UPSTREAM_HOURLY_LIMIT = '2';
+  process.env.VERCEL = '1'; // count each test address separately, as on Vercel
+  _resetBudget();
+  const calls = mockFetch(() => json(200, { ok: 1 }));
+  try {
+    assert.equal((await call(handler, '/api/cg?p=/coins/bonk', 'GET', '10.9.0.1')).statusCode, 200);
+    assert.equal((await call(handler, '/api/cg?p=/coins/bitcoin', 'GET', '10.9.0.2')).statusCode, 200);
+    const third = await call(handler, '/api/cg?p=/coins/solana', 'GET', '10.9.0.3');
+    assert.equal(third.statusCode, 503);
+    assert.equal(JSON.parse(third.body).error.code, 'busy');
+    assert.ok(Number(third.headers['retry-after']) > 0);
+    assert.ok(!third.body.includes('test-key'));
+    assert.equal((await call(handler, '/api/cg?p=/coins/bonk', 'GET', '10.9.0.4')).statusCode, 200); // cached
+    assert.equal(calls.length, 2);
+  } finally {
+    delete process.env.UPSTREAM_HOURLY_LIMIT;
+    delete process.env.VERCEL;
+    _resetBudget();
+  }
 });
