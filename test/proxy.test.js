@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import handler, { _internals } from '../api/cg.js';
-import { createGuard, clientIp, _resetBudget } from '../api/_guard.js';
+import { createGuard, clientIp, _resetBudget, _resetClients, _budgetCounts } from '../api/_guard.js';
 import { summarise } from '../api/wallet.js';
 import walletHandler from '../api/wallet.js';
 
@@ -205,5 +205,32 @@ test('upstream budget breaker: past the hourly limit, cache still answers and th
     delete process.env.UPSTREAM_HOURLY_LIMIT;
     delete process.env.VERCEL;
     _resetBudget();
+  }
+});
+
+test('per-client share: one client over its hourly share gets 429, others still get answers, refusals cost nothing', async () => {
+  process.env.COINGECKO_API_KEY = 'test-key-not-real';
+  process.env.UPSTREAM_CLIENT_HOURLY_LIMIT = '2';
+  process.env.VERCEL = '1';
+  _resetBudget();
+  _resetClients();
+  const calls = mockFetch(() => json(200, { ok: 1 }));
+  try {
+    const A = '10.8.0.1';
+    assert.equal((await call(handler, '/api/cg?p=/coins/bonk', 'GET', A)).statusCode, 200);
+    assert.equal((await call(handler, '/api/cg?p=/coins/bitcoin', 'GET', A)).statusCode, 200);
+    const over = await call(handler, '/api/cg?p=/coins/solana', 'GET', A);
+    assert.equal(over.statusCode, 429);
+    assert.equal(JSON.parse(over.body).error.code, 'rate_limited');
+    assert.ok(Number(over.headers['retry-after']) > 0);
+    assert.equal((await call(handler, '/api/cg?p=/coins/bonk', 'GET', A)).statusCode, 200); // cached
+    assert.equal(_budgetCounts().global, 2);
+    assert.equal((await call(handler, '/api/cg?p=/coins/solana', 'GET', '10.8.0.2')).statusCode, 200); // another client
+    assert.equal(calls.length, 3);
+  } finally {
+    delete process.env.UPSTREAM_CLIENT_HOURLY_LIMIT;
+    delete process.env.VERCEL;
+    _resetBudget();
+    _resetClients();
   }
 });
