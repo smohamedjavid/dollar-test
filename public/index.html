@@ -19,120 +19,143 @@
 
 <p class="sr" id="live" role="status" aria-live="polite"></p>
 
-<div class="sheet">
-  <div class="band" aria-hidden="true"></div>
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 4h10l8 8-9 9-9-9z"/><circle cx="8" cy="9" r="1.6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 13v7h16v-7"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 7H7a5 5 0 0 0 0 10h3M14 7h3a5 5 0 0 1 0 10h-3M8 12h8"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 8h15M14 4l4 4-4 4M21 16H6M10 12l-4 4 4 4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+  </defs>
+</svg>
+
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
   <header class="mast">
-    <a class="wordmark" href="/">Dollar Test</a>
+    <a class="wordmark" href="/"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg>Dollar Test</a>
     <a class="mast-link" href="/methods">How the numbers work</a>
   </header>
+</div>
 
-  <main id="main">
+<main id="main">
+  <div class="wrap">
     <noscript><p class="notice">This page needs JavaScript to look up coins. Nothing is sent anywhere until you type.</p></noscript>
 
-    <section id="test" class="face" aria-labelledby="h-test">
-      <h1 id="h-test">Can it reach <span id="h-target">$1</span>?</h1>
-      <p class="lede">Many people say a coin that costs a fraction of a cent can go to a dollar. Type the coin. We work out how big the whole coin would have to be, and set that next to things you know.</p>
+    <section id="test" class="hero" aria-labelledby="h-test">
+      <div class="hero-copy">
+        <h1 id="h-test">Can <span id="h-coin">it</span> reach <span id="h-target" class="nowrap">$1</span>?</h1>
+        <p class="lede">A coin that costs a fraction of a cent looks cheap. Pick one and see how big the whole coin would have to be to cost a dollar.</p>
 
-      <div class="ask">
-        <div class="field">
-          <label for="coin-input">Coin name, or a Solana token address</label>
+        <div class="ask">
+          <label for="coin-input">Pick a coin</label>
           <div class="combo">
-            <input id="coin-input" class="big-input" type="text" role="combobox" aria-expanded="false" aria-controls="coin-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="600" placeholder="Bonk, Pepe, or paste an address">
+            <svg class="ico ico-in" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="coin-input" class="big-input" type="text" role="combobox" aria-expanded="false" aria-controls="coin-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="600" placeholder="Search by name, like Bonk">
             <ul id="coin-list" class="options" role="listbox" aria-label="Matching coins" hidden></ul>
           </div>
-        </div>
-        <div class="cur">
-          <label for="cur-select">Currency</label>
-          <select id="cur-select">
-            <option value="usd">USD  US dollar</option>
-            <option value="inr">INR  Indian rupee</option>
-            <option value="ngn">NGN  Nigerian naira</option>
-            <option value="eur">EUR  Euro</option>
-            <option value="gbp">GBP  British pound</option>
-            <option value="brl">BRL  Brazilian real</option>
-            <option value="idr">IDR  Indonesian rupiah</option>
-            <option value="php">PHP  Philippine peso</option>
-            <option value="try">TRY  Turkish lira</option>
-            <option value="vnd">VND  Vietnamese dong</option>
-          </select>
+          <p id="coin-hint" class="hint" role="status"></p>
+          <div class="chips" id="chips">
+            <span class="chips-label" id="chips-label">Or tap one:</span>
+            <button type="button" class="chip" data-coin="bonk"><img src="https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587" alt="" width="28" height="28" referrerpolicy="no-referrer">Bonk</button>
+            <button type="button" class="chip" data-coin="pepe"><img src="https://coin-images.coingecko.com/coins/images/29850/large/pepe-token.jpeg?1696528776" alt="" width="28" height="28" referrerpolicy="no-referrer">Pepe</button>
+            <button type="button" class="chip" data-coin="dogwifcoin"><img src="https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428" alt="" width="28" height="28" referrerpolicy="no-referrer">dogwifhat</button>
+          </div>
+          <div class="cur">
+            <svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg>
+            <label for="cur-select">Show prices in</label>
+            <select id="cur-select">
+              <option value="usd">USD  US dollar</option>
+              <option value="inr">INR  Indian rupee</option>
+              <option value="ngn">NGN  Nigerian naira</option>
+              <option value="eur">EUR  Euro</option>
+              <option value="gbp">GBP  British pound</option>
+              <option value="brl">BRL  Brazilian real</option>
+              <option value="idr">IDR  Indonesian rupiah</option>
+              <option value="php">PHP  Philippine peso</option>
+              <option value="try">TRY  Turkish lira</option>
+              <option value="vnd">VND  Vietnamese dong</option>
+            </select>
+          </div>
         </div>
       </div>
-      <p id="coin-hint" class="hint" role="status"></p>
-      <p class="tryit" id="trending">
-        <span id="trending-label">Some Solana tokens to try:</span>
-        <span id="trending-list"><button type="button" class="linklike" data-coin="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">Bonk</button>, <button type="button" class="linklike" data-coin="EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm">dogwifhat</button>, <button type="button" class="linklike" data-coin="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">Jupiter</button>, <button type="button" class="linklike" data-coin="7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr">Popcat</button>, <button type="button" class="linklike" data-coin="9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump">Fartcoin</button>.</span>
-      </p>
 
-      <div id="answer" class="answer" aria-busy="false">
-        <div class="when-empty specimen">
-          <div class="rosette-slot" id="specimen-rosette" aria-hidden="true"></div>
-          <p class="specimen-num" id="specimen-num" aria-hidden="true"><span id="specimen-target">$1</span></p>
-          <p id="specimen-text">Pick a coin and this space turns into the answer: one number, one stamp, one sentence.</p>
-        </div>
+      <div class="hero-tag">
+        <div id="answer" class="answer" aria-busy="false">
+          <div class="when-loading tag-skel" aria-label="Loading the answer">
+            <span class="skel skel-line"></span>
+            <span class="skel skel-num"></span>
+            <span class="skel skel-line skel-short"></span>
+            <span class="skel skel-line"></span>
+          </div>
 
-        <div class="when-loading" aria-label="Loading the answer">
-          <span class="skel skel-line"></span>
-          <span class="skel skel-num"></span>
-          <span class="skel skel-line skel-short"></span>
-          <span class="skel skel-line"></span>
-        </div>
+          <div class="when-error problem" role="alert">
+            <p class="problem-title" id="problem-title"></p>
+            <p id="problem-body"></p>
+            <p><button type="button" class="btn" id="problem-retry">Try again</button></p>
+          </div>
 
-        <div class="when-error problem" role="alert">
-          <p class="problem-title" id="problem-title"></p>
-          <p id="problem-body"></p>
-          <p><button type="button" class="btn" id="problem-retry">Try again</button></p>
-        </div>
-
-        <article class="when-ready note" id="note" aria-labelledby="coin-name">
-          <div class="note-top">
-            <figure class="portrait" id="portrait" hidden><img id="coin-img" alt="" width="88" height="88" decoding="async" referrerpolicy="no-referrer"></figure>
-            <div class="note-id">
-              <p class="coin-name" id="coin-name"></p>
-              <p class="coin-meta" id="coin-meta"></p>
+          <article class="when-ready tag" id="note" aria-labelledby="coin-name">
+            <div class="tag-body">
+              <span class="tag-hole" aria-hidden="true"></span>
+              <header class="tag-head">
+                <figure class="portrait" id="portrait" hidden><img id="coin-img" crossorigin="anonymous" alt="" width="88" height="88" decoding="async" referrerpolicy="no-referrer"></figure>
+                <div class="tag-id">
+                  <p class="coin-name" id="coin-name"></p>
+                  <p class="coin-meta" id="coin-meta"></p>
+                </div>
+              </header>
+              <p class="numeral-label" id="numeral-label"></p>
+              <p class="numeral" id="numeral"><span class="sr" id="numeral-text"></span><span class="odo" id="odo" aria-hidden="true"></span></p>
+              <div class="meta-row">
+                <p class="numeral-sub" id="numeral-sub"></p>
+                <p class="stamp" id="stamp" role="img"></p>
+              </div>
+              <ul class="cmp" id="cmp" aria-label="Sizes to compare"></ul>
+              <p class="verdict" id="verdict"></p>
+              <p class="caveat" id="caveat"></p>
+              <div class="stub">
+                <p class="actions" id="tag-actions">
+                  <button type="button" class="btn btn-solid" data-act="picture"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span class="act-text">Download picture</span></button>
+                  <button type="button" class="btn" data-act="link"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg><span class="act-text">Copy link</span></button>
+                </p>
+                <p class="demo-note" id="demo-note">An example, worked out just now. Pick a coin to print yours.</p>
+                <p class="hint" id="copy-hint" role="status"></p>
+                <p class="tag-src">Data by CoinGecko API</p>
+              </div>
             </div>
-          </div>
-          <div class="numeral-wrap">
-            <div class="rosette-slot" id="rosette" aria-hidden="true"></div>
-            <p class="numeral-label" id="numeral-label"></p>
-            <p class="numeral" id="numeral"></p>
-            <p class="numeral-sub" id="numeral-sub"></p>
-            <p class="stamp" id="stamp" role="img"></p>
-          </div>
-          <p class="verdict" id="verdict"></p>
-          <p class="caveat" id="caveat"></p>
-          <p class="serial" id="serial" aria-hidden="true"></p>
-          <p class="actions">
-            <button type="button" class="btn" id="btn-copy">Copy link to this answer</button>
-            <button type="button" class="btn" id="btn-jump-share">Make a picture</button>
-          </p>
-          <p class="hint" id="copy-hint" role="status"></p>
-        </article>
-      </div>
-      <p class="then-line">With a coin picked you can name your own price, see it on a ladder next to gold and Bitcoin, work out the burn and the years it would take, and save a picture of the answer.</p>
-    </section>
-
-    <section id="price" class="tool when-coin" aria-labelledby="h-price">
-      <h2 id="h-price">Name your price</h2>
-      <p class="tool-intro">Pick any price. The answer, the ladder and every tool below follow it.</p>
-      <div class="when-ready">
-        <div class="price-row">
-          <div class="num-field">
-            <label for="target-input">Price you want it to reach</label>
-            <div class="num-wrap"><span id="target-sym" class="sym" aria-hidden="true">$</span><input id="target-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="target-hint"></div>
-          </div>
-          <button type="button" class="linklike" id="target-reset">Back to $1</button>
+          </article>
         </div>
-        <label for="target-range" class="sr">Slide to change the price, from small to large</label>
-        <input id="target-range" type="range" min="0" max="1000" step="1" value="500" aria-describedby="target-hint">
-        <div class="range-ends" aria-hidden="true"><span id="range-lo"></span><span id="range-hi"></span></div>
-        <p id="target-hint" class="hint" role="status"></p>
-      </div>
-    </section>
 
+      </div>
+
+      <section id="price" class="gun when-coin" aria-label="Name your price">
+        <div class="when-ready">
+          <div class="price-row">
+            <div class="num-field">
+              <label for="target-input">Try another price</label>
+              <div class="num-wrap"><span id="target-sym" class="sym" aria-hidden="true">$</span><input id="target-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="target-hint"></div>
+            </div>
+            <button type="button" class="linklike" id="target-reset">Back to $1</button>
+          </div>
+          <label for="target-range" class="sr">Slide to change the price, from small to large</label>
+          <input id="target-range" type="range" min="0" max="1000" step="1" value="500" aria-describedby="target-hint">
+          <div class="range-ends" aria-hidden="true"><span id="range-lo"></span><span id="range-hi"></span></div>
+          <p id="target-hint" class="hint" role="status"></p>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <div class="lip" aria-hidden="true"></div>
+  <div class="lower">
+  <div class="wrap">
+  <div class="shelf">
     <section id="ladder-sec" class="tool ladder-sec when-coin" aria-labelledby="h-ladder">
-      <h2 id="h-ladder">The ladder</h2>
+      <h2 id="h-ladder">How big is that, really?</h2>
       <div class="when-ready">
-        <p class="tool-intro">Every bar is a size, drawn on one scale. Each step along the scale is 10 times bigger than the step before it. So a bar that is a little longer can be a thousand times bigger.</p>
+        <p class="tool-intro">Each bar is a size, drawn on one scale. Every step along the scale is 10 times bigger than the one before, so a bar that is a little longer can be a thousand times bigger.</p>
         <div class="plot" id="plot">
           <div class="grid" id="grid" aria-hidden="true"></div>
           <ol class="rows" id="rows" aria-label="Sizes, biggest first"></ol>
@@ -149,8 +172,9 @@
       </div>
     </section>
 
+    <div class="pairs">
     <section id="like" class="tool when-coin" aria-labelledby="h-like">
-      <h2 id="h-like">Priced like</h2>
+      <h2 id="h-like">If it were as big as another coin</h2>
       <p class="tool-intro">What would one coin cost if the whole coin were as big as another one?</p>
       <div class="when-ready">
         <label for="like-input">Pick a second coin</label>
@@ -169,7 +193,7 @@
     </section>
 
     <section id="unreleased" class="tool when-coin" aria-labelledby="h-unreleased">
-      <h2 id="h-unreleased">Not out yet</h2>
+      <h2 id="h-unreleased">Coins still to come</h2>
       <p class="tool-intro">Some coins are not all out yet. Only the ones in circulation count towards a coin's size today. The rest will arrive later.</p>
       <div class="when-ready">
         <div class="out" id="unreleased-out"></div>
@@ -177,7 +201,7 @@
     </section>
 
     <section id="burn" class="tool when-coin" aria-labelledby="h-burn">
-      <h2 id="h-burn">Burn math</h2>
+      <h2 id="h-burn">If coins were destroyed</h2>
       <p class="tool-intro">Coins can be destroyed, which is called burning. How much would have to go for one coin to cost your price?</p>
       <div class="when-ready">
         <div class="out" id="burn-out"></div>
@@ -185,7 +209,7 @@
     </section>
 
     <section id="time" class="tool when-coin" aria-labelledby="h-time">
-      <h2 id="h-time">Time math</h2>
+      <h2 id="h-time">How long would it take?</h2>
       <p class="tool-intro">Growth takes time. Choose how fast the whole coin grows each month and see how long it takes to get there.</p>
       <div class="when-ready">
         <div class="price-row">
@@ -206,8 +230,10 @@
       </div>
     </section>
 
+    </div>
+
     <section id="wallet" class="tool" aria-labelledby="h-wallet">
-      <h2 id="h-wallet">Wallet check</h2>
+      <h2 id="h-wallet">Check a whole wallet</h2>
       <p class="tool-intro">Paste a Solana wallet address and we run the test on every token in it, closest to the target first.</p>
       <p class="warning"><strong>Paste only the public address.</strong> It is the one you share to receive coins. Never paste a seed phrase or a private key into any website. This page refuses them and sends nothing.</p>
       <form id="wallet-form" novalidate>
@@ -222,25 +248,26 @@
     </section>
 
     <section id="share" class="tool when-coin" aria-labelledby="h-share">
-      <h2 id="h-share">Share this answer</h2>
-      <p class="tool-intro">The link opens the same coin, price and currency. The picture is drawn on your device and carries the verdict.</p>
+      <h2 id="h-share">The picture people share</h2>
+      <p class="tool-intro">This is the tag as a picture. It carries the question, the answer and the link, and it is drawn on your device.</p>
       <div class="when-ready">
         <canvas id="card" class="card" width="1200" height="630" role="img" aria-label="Preview of the picture you can share"></canvas>
         <p class="actions">
-          <button type="button" class="btn btn-solid" id="share-save">Save the picture</button>
-          <button type="button" class="btn" id="share-copy">Copy link</button>
-          <button type="button" class="btn" id="share-native" hidden>Share</button>
+          <button type="button" class="btn btn-solid" data-act="picture"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span class="act-text">Download picture</span></button>
+          <button type="button" class="btn" data-act="link"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg><span class="act-text">Copy link</span></button>
         </p>
         <p id="share-hint" class="hint" role="status"></p>
       </div>
     </section>
-  </main>
+  </div>
+  </div>
+  </div>
+</main>
 
-  <footer class="foot">
-    <div class="band" aria-hidden="true"></div>
+<footer class="foot"><div class="wrap">
     <p class="cg">Data by CoinGecko API</p>
     <p>Dollar Test does arithmetic on public numbers. It does not predict prices and it is not advice. A coin's size here is its price times the number of coins, not the money people put in. <a href="/methods">How the numbers work</a></p>
-  </footer>
-</div>
+</div></footer>
+<div class="band" aria-hidden="true"></div>
 </body>
 </html>

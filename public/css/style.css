@@ -1,5 +1,5 @@
-/* Dollar Test. The question is about a price, so the page borrows from the shop shelf:
-   a white price tag on a grey shelf edge, one fluorescent sticker, one promo red. */
+/* Dollar Test. The question is about a price, so the page is a shop shelf: a price tag being printed,
+   a grey shelf, one fluorescent sticker, one promo red. */
 
 @font-face {
   font-family: "Atkinson Hyperlegible Next";
@@ -84,6 +84,7 @@
 
 :root {
   --shelf: #e6e9eb; /* the shelf: cool grey, the page */
+  --lower: #d9dee2; /* the lower shelf: a step darker */
   --label: #ffffff; /* label stock: the price tag */
   --ink: #15213b; /* marker ink */
   --sticker: #ffe32b; /* the fluorescent sticker: verdict, primary action, slider handle */
@@ -94,8 +95,10 @@
   --display: "Big Shoulders Display", "Arial Narrow", "Helvetica Neue Condensed", sans-serif;
   --sans: "Atkinson Hyperlegible Next", "Trebuchet MS", Verdana, sans-serif;
   --col: 48rem;
+  --wide: 72rem;
   --gutter: 16px;
   --row-h: 56px;
+  --ease: cubic-bezier(0.16, 0.84, 0.3, 1);
   color-scheme: light;
 }
 
@@ -142,6 +145,20 @@ body {
   height: 0;
 }
 
+.ico {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.nowrap {
+  white-space: nowrap;
+}
+
 .skip {
   position: absolute;
   left: 8px;
@@ -155,8 +172,14 @@ body {
   top: 8px;
 }
 
+/* The methods page keeps one narrow column; the test page uses the wide one */
 .sheet {
   max-width: var(--col);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.wrap {
+  max-width: var(--wide);
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
@@ -165,7 +188,7 @@ strong {
   font-weight: 700;
 }
 
-/* The shelf edge: a plain ink strip at the very top and above the footer */
+/* The shelf edge: a plain ink strip at the very top and the very bottom */
 .band {
   height: 8px;
   background: var(--ink);
@@ -179,12 +202,23 @@ strong {
   padding: 1rem 0 0.4rem;
 }
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
   font: 900 1.7rem/1 var(--display);
   color: var(--label);
   background: var(--ink);
   text-decoration: none;
-  padding: 0.18em 0.5em 0.12em;
+  white-space: nowrap;
+  padding: 0.18em 0.55em 0.12em 0.4em;
   letter-spacing: 0.01em;
+}
+.wordmark .ico {
+  width: 0.95em;
+  height: 0.95em;
+  stroke: var(--sticker);
+  stroke-width: 2.6;
+  margin-top: -0.06em;
 }
 .wordmark:hover {
   background: var(--promo);
@@ -201,6 +235,9 @@ a {
 a:hover,
 .linklike:hover {
   background: var(--sticker);
+}
+.wordmark:hover {
+  color: var(--label);
 }
 
 :focus-visible {
@@ -223,13 +260,13 @@ h1 {
 }
 h2 {
   font-weight: 800;
-  font-size: clamp(2.2rem, 7vw, 3rem);
-  line-height: 0.95;
+  font-size: clamp(2rem, 6vw, 2.6rem);
+  line-height: 0.98;
 }
 
 .lede {
   font-size: 1.12rem;
-  max-width: 35rem;
+  max-width: 30rem;
   margin: 1.1rem 0 1.6rem;
 }
 
@@ -239,13 +276,6 @@ h2 {
   border: 2px solid var(--ink);
 }
 
-/* The ask */
-.ask {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 1rem;
-  align-items: end;
-}
 label {
   display: block;
   font-weight: 700;
@@ -408,18 +438,152 @@ select {
   cursor: wait;
 }
 
-/* The answer: states */
-.answer {
-  margin-top: 1.6rem;
+/* The test: the question and the input on the left, the tag being printed on the right */
+.hero {
+  display: grid;
+  gap: 1.6rem 3.5rem;
+  padding-bottom: 2.6rem;
 }
+@media (min-width: 62rem) {
+  .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    padding-bottom: 3.2rem;
+  }
+  .hero-copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .hero-tag {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 1.6rem;
+  }
+  .hero > .gun {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 0.6rem;
+  }
+  .hero > .gun::before {
+    left: auto;
+    right: -14px;
+    top: 50%;
+    margin-top: -12px;
+    width: 14px;
+    height: 24px;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  h1 {
+    font-size: clamp(5rem, 8.4vw, 7.4rem);
+  }
+}
+.hero-copy h1 {
+  overflow-wrap: anywhere;
+}
+
+.ask {
+  display: block;
+}
+.combo .ico-in {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  margin-top: -0.65em;
+  width: 1.3em;
+  height: 1.3em;
+  pointer-events: none;
+  color: var(--ink);
+}
+.big-input {
+  padding-left: 3.1rem !important;
+}
+.hint:empty {
+  min-height: 0;
+  margin: 0;
+}
+.hint {
+  min-height: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.9rem 0 0;
+}
+.chips-label {
+  color: var(--quiet);
+  font-size: 0.95rem;
+  margin-right: 0.1rem;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 700 1rem/1 var(--sans);
+  color: var(--ink);
+  background: var(--label);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.32rem 0.95rem 0.32rem 0.35rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s var(--ease);
+}
+.chip img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--shelf);
+  object-fit: cover;
+}
+.chip:hover {
+  background: var(--sticker);
+}
+.chip:active {
+  transform: translateY(1px);
+}
+
+.cur {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.4rem;
+  color: var(--quiet);
+}
+.cur label {
+  margin: 0;
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.cur select {
+  width: auto;
+  min-width: 9.5rem;
+  padding: 0.45rem 2rem 0.45rem 0.7rem;
+  font-size: 0.97rem;
+  font-weight: 700;
+}
+.cur .ico {
+  color: var(--ink);
+}
+
+/* The answer: states */
 .answer > * {
   display: none;
 }
-body[data-state="empty"] .answer .when-empty,
+body[data-state="empty"] .answer .when-loading,
 body[data-state="loading"] .answer .when-loading,
 body[data-state="error"] .answer .when-error,
-body[data-state="ready"] .answer .when-ready {
+body[data-state="ready"] .answer .when-ready,
+body[data-state="empty"][data-demo="on"] .answer .when-ready {
   display: block;
+}
+body[data-state="empty"][data-demo="on"] .answer .when-loading {
+  display: none;
 }
 .when-coin .when-ready {
   display: none;
@@ -427,71 +591,26 @@ body[data-state="ready"] .answer .when-ready {
 body[data-state="ready"] .when-coin .when-ready {
   display: block;
 }
-.when-coin .when-empty {
+.tool.when-coin,
+.gun.when-coin {
+  display: none;
+}
+body[data-state="ready"] .tool.when-coin {
   display: block;
 }
-body[data-state="ready"] .when-coin .when-empty,
-body[data-state="loading"] .when-coin .when-empty,
-body[data-state="error"] .when-coin .when-empty {
+body[data-state="ready"] .gun.when-coin {
+  display: block;
+}
+body:not([data-state="ready"]) .pairs {
   display: none;
 }
 .quiet {
   color: var(--quiet);
 }
-
-/* The tag, blank: a die-cut outline waiting for a price */
-.specimen {
-  position: relative;
-  background: var(--label);
-  border: 3px dashed var(--ink);
-  padding: 1.9rem 1.3rem 1.4rem;
-}
-.specimen::after,
-.note::after {
-  content: "";
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--shelf);
-  border: 2px solid var(--ink);
-}
-.rosette-slot {
-  display: none;
-}
 .scale-note {
   margin: 0.5rem 0 0;
   color: var(--quiet);
   font-size: 0.92rem;
-}
-.specimen-num {
-  font: 900 clamp(5rem, 24vw, 9.5rem)/0.85 var(--display);
-  color: var(--promo);
-  margin: 0 0 0.7rem;
-}
-.specimen p:last-child {
-  margin: 0;
-  max-width: 34rem;
-}
-.specimen-num.long {
-  font-size: clamp(3rem, 14vw, 6.5rem);
-  line-height: 0.9;
-  white-space: nowrap;
-}
-/* Before a coin is picked the tools have nothing to work on, so they wait off the page. */
-body[data-state="empty"] .tool.when-coin {
-  display: none;
-}
-.then-line {
-  display: none;
-  margin: 1rem 0 0;
-  color: var(--quiet);
-  max-width: 34rem;
-}
-body[data-state="empty"] .then-line {
-  display: block;
 }
 
 .problem {
@@ -529,24 +648,60 @@ body[data-state="empty"] .then-line {
   }
 }
 
-/* The price tag: the answer */
-.note {
+/* The price tag: the answer. Cut top corners, a punched hole, printed live */
+.tag {
+  position: relative;
+  container-type: inline-size;
+  --cut: 30px;
+}
+.tag-body {
   position: relative;
   background: var(--label);
   border: 3px solid var(--ink);
-  padding: 1.5rem 1.5rem 1.4rem;
+  padding: 3.1rem 1.6rem 1.3rem;
+  box-shadow: 6px 7px 0 rgba(21, 33, 59, 0.16);
 }
-.note-top {
+/* the two cut corners: a triangle of shelf with the ink edge drawn along the cut */
+.tag-body::before,
+.tag-body::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: calc(var(--cut) + 3px);
+  height: calc(var(--cut) + 3px);
+  pointer-events: none;
+}
+.tag-body::before {
+  left: -3px;
+  background: linear-gradient(135deg, var(--shelf) 0 calc(50% - 1.6px), var(--ink) calc(50% - 1.6px) calc(50% + 1.6px), transparent calc(50% + 1.6px));
+}
+.tag-body::after {
+  right: -3px;
+  background: linear-gradient(225deg, var(--shelf) 0 calc(50% - 1.6px), var(--ink) calc(50% - 1.6px) calc(50% + 1.6px), transparent calc(50% + 1.6px));
+}
+.tag-hole {
+  position: absolute;
+  top: 0.95rem;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: var(--shelf);
+  border: 3px solid var(--ink);
+  box-shadow: inset 2px 2px 0 rgba(21, 33, 59, 0.18);
+}
+
+.tag-head {
   display: flex;
-  gap: 1rem;
+  gap: 0.9rem;
   align-items: center;
-  padding-right: 2.4rem; /* clear of the punched hole */
 }
 .portrait {
   margin: 0;
   flex: none;
-  width: 60px;
-  height: 60px;
+  width: 56px;
+  height: 56px;
   border: 2px solid var(--ink);
   border-radius: 50%;
   overflow: hidden;
@@ -558,37 +713,83 @@ body[data-state="empty"] .then-line {
   object-fit: cover;
   display: block;
 }
+.tag-id {
+  min-width: 0;
+}
 .coin-name {
-  font: 800 clamp(2rem, 7vw, 2.6rem)/0.95 var(--display);
+  font: 800 clamp(1.9rem, 6.4cqw, 2.5rem)/0.95 var(--display);
   color: var(--ink);
   margin: 0;
-}
-.coin-meta {
-  margin: 0.3rem 0 0;
-  color: var(--quiet);
-  font-size: 0.95rem;
-}
-
-.numeral-wrap {
-  position: relative;
-  margin: 1.3rem 0 0.2rem;
-}
-.numeral-label,
-.numeral,
-.numeral-sub {
-  margin: 0;
-}
-.numeral-label {
-  font-size: 1rem;
-}
-.numeral {
-  font: 900 clamp(4rem, 19vw, 9rem)/0.88 var(--display);
-  color: var(--promo);
-  margin: 0.75rem 0 0.6rem;
   overflow-wrap: anywhere;
 }
+.coin-meta {
+  margin: 0.25rem 0 0;
+  color: var(--quiet);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.numeral-label {
+  margin: 1.5rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.numeral {
+  font: 900 clamp(3.2rem, 16.5cqw, 7rem)/0.9 var(--display);
+  font-variant-numeric: tabular-nums;
+  color: var(--promo);
+  margin: 0.5rem 0 0.45rem;
+  display: block;
+}
+.odo {
+  display: block;
+}
+.odo .w {
+  display: inline-flex;
+  white-space: nowrap;
+}
+.odo .lit {
+  display: inline-block;
+}
+.odo .d {
+  display: inline-block;
+  position: relative;
+  width: var(--w, 0.5em);
+  height: 0.92em;
+  overflow: hidden;
+  vertical-align: top;
+  transition: width 0.9s var(--ease);
+}
+.odo .d-s {
+  display: block;
+  white-space: pre;
+  line-height: 0.92;
+  transform: translateY(calc(var(--n, 0) * -0.92em));
+  transition: transform 0.95s var(--ease);
+}
+.odo .d-s::before {
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+}
+.odo-probe {
+  position: absolute;
+  visibility: hidden;
+  font: 900 100px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+  margin: 0.2rem 0 0.2rem;
+}
 .numeral-sub {
-  font-size: 1.05rem;
+  margin: 0;
+  flex: 1 1 13rem;
+  font-size: 1.02rem;
 }
 .fig {
   font-family: var(--display);
@@ -601,94 +802,292 @@ body[data-state="empty"] .then-line {
 .stamp {
   display: block;
   width: fit-content;
-  max-width: calc(100% - 0.4rem);
-  margin: 1.3rem 0 1.4rem 0;
-  font: 800 clamp(1.5rem, 6vw, 2.2rem)/1 var(--display);
+  max-width: 100%;
+  margin: 0.4rem 0.2rem 0.5rem 0;
+  font: 800 clamp(1.5rem, 6.6cqw, 2.1rem)/1 var(--display);
   color: var(--ink);
   background: var(--sticker);
   border-radius: 3px;
-  padding: 0.28em 0.6em 0.22em;
-  transform: rotate(-3deg);
+  padding: 0.3em 0.6em 0.24em;
+  transform: rotate(-4deg);
   transform-origin: 30% 60%;
   text-align: center;
-}
-.stamp.thump {
-  animation: thump 0.46s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  box-shadow: 3px 4px 0 rgba(21, 33, 59, 0.22);
 }
 .stamp.tap {
-  animation: tap 0.2s ease-out both;
-}
-@keyframes thump {
-  0% {
-    transform: rotate(-3deg) scale(1.9);
-    opacity: 0;
-  }
-  58% {
-    transform: rotate(-3deg) scale(0.93);
-    opacity: 1;
-  }
-  100% {
-    transform: rotate(-3deg) scale(1);
-    opacity: 1;
-  }
+  animation: tap 0.22s ease-out both;
 }
 @keyframes tap {
   0% {
-    transform: rotate(-3deg) scale(1.08);
+    transform: rotate(-4deg) scale(1.1);
   }
   100% {
-    transform: rotate(-3deg) scale(1);
+    transform: rotate(-4deg) scale(1);
   }
 }
 
+/* The comparison lines: a till receipt, line by line */
+.cmp {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0.5rem 0 0;
+  border-top: 2px solid var(--ink);
+}
+.cmp:empty {
+  display: none;
+}
+.cmp li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.28rem 0;
+  font-size: 0.98rem;
+  font-variant-numeric: tabular-nums;
+}
+.cmp-l {
+  min-width: 0;
+}
+.cmp li::after {
+  content: "";
+  order: 1;
+  flex: 1 1 1rem;
+  min-width: 0.6rem;
+  align-self: flex-end;
+  margin-bottom: 0.3em;
+  border-bottom: 2px dotted var(--line);
+}
+.cmp-v {
+  order: 2;
+  font: 800 1.35rem/1 var(--display);
+  white-space: nowrap;
+  color: var(--ink);
+}
+.cmp-l {
+  order: 0;
+}
+.cmp li.is-target .cmp-l {
+  font-weight: 700;
+}
+.cmp li.is-target .cmp-v {
+  color: var(--promo);
+}
+
 .verdict {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   line-height: 1.5;
-  margin: 0.6rem 0 0.6rem;
-  max-width: 38rem;
+  margin: 0.8rem 0 0.5rem;
 }
 .caveat {
   color: var(--quiet);
-  font-size: 0.95rem;
-  margin: 0.4rem 0;
+  font-size: 0.92rem;
+  margin: 0.3rem 0;
 }
 .caveat:empty {
   display: none;
 }
-/* The tear-off stub: item number, then the things you can do with the answer */
-.serial {
-  font: 700 0.95rem/1 var(--sans);
-  font-variant-numeric: tabular-nums;
-  color: var(--quiet);
-  margin: 1.3rem -1.5rem 1rem;
-  padding: 1rem 1.5rem 0;
+
+/* The tear-off stub: what you can do with the tag */
+.stub {
+  margin: 1rem -1.6rem 0;
+  padding: 1rem 1.6rem 0;
   border-top: 3px dashed var(--ink);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
-  margin: 0.6rem 0 0;
+  margin: 0;
 }
-body[data-busy="true"] .note,
+.actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+}
+.btn.done {
+  background: var(--ink);
+  color: var(--sticker);
+}
+.tag-src {
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+  color: var(--quiet);
+}
+.demo-note {
+  display: none;
+  margin: 0;
+  color: var(--quiet);
+  font-size: 0.95rem;
+}
+.is-demo .actions {
+  display: none;
+}
+.is-demo .demo-note {
+  display: block;
+}
+.stub .hint {
+  margin-top: 0.5rem;
+}
+.stub .hint:empty {
+  display: none;
+}
+body[data-busy="true"] .tag,
 body[data-busy="true"] .ladder-sec .when-ready {
   opacity: 0.55;
   transition: opacity 0.15s;
 }
 
-/* Tools: shelf sections, each opened by a shelf-edge strip */
-.tool {
-  padding: 0 0 2.4rem;
+/* Printing: the label comes out of the gun, the digits roll, the sticker slaps on, the lines follow */
+.tag.print .tag-body {
+  animation: emerge 0.55s var(--ease) both;
 }
-.tool::before {
-  content: "";
-  display: block;
-  height: 3px;
+.tag.print .stamp {
+  animation: slap 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 1.2s both;
+}
+.tag.print .cmp li {
+  animation: line-in 0.4s var(--ease) both;
+  animation-delay: calc(1.55s + var(--i, 0) * 0.17s);
+}
+.tag.print .verdict,
+.tag.print .caveat,
+.tag.print .stub {
+  animation: fade-in 0.5s ease-out 2.15s both;
+}
+@keyframes emerge {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-14px);
+  }
+  to {
+    clip-path: inset(-10px -10px -10px -10px);
+    transform: none;
+  }
+}
+@keyframes slap {
+  0% {
+    transform: rotate(-22deg) scale(2.3);
+    opacity: 0;
+  }
+  55% {
+    transform: rotate(-1deg) scale(0.92);
+    opacity: 1;
+  }
+  78% {
+    transform: rotate(-5.5deg) scale(1.03);
+  }
+  100% {
+    transform: rotate(-4deg) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The price gun: where you set another price, right under the tag it changes */
+.gun {
+  margin-top: 0;
   background: var(--ink);
-  margin: 2.4rem 0 1.2rem;
+  color: var(--label);
+  padding: 1rem 1.3rem 0.8rem;
+  position: relative;
+}
+.gun::before {
+  content: "";
+  position: absolute;
+  left: 2.2rem;
+  top: -12px;
+  width: 22px;
+  height: 12px;
+  background: var(--ink);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+.gun label {
+  color: var(--label);
+}
+.gun .price-row {
+  margin-bottom: 0.4rem;
+}
+.gun .linklike {
+  color: var(--sticker);
+}
+.gun .linklike:hover {
+  background: var(--sticker);
+  color: var(--ink);
+}
+.gun .hint {
+  color: #c9d1dc;
+}
+.gun .hint.bad {
+  color: #ff8d93;
+}
+.gun .range-ends {
+  color: #c9d1dc;
+}
+.gun input[type="range"]::-webkit-slider-runnable-track {
+  background: var(--label);
+}
+.gun input[type="range"]::-moz-range-track {
+  background: var(--label);
+}
+.gun :focus-visible {
+  outline-color: var(--sticker);
+}
+.gun .num-wrap input {
+  border-color: var(--label);
+}
+
+/* The lower shelf: everything that explains the answer */
+.lip {
+  height: 14px;
+  background: linear-gradient(var(--ink) 0 5px, #aab3bb 5px 100%);
+}
+.lower {
+  background: var(--lower);
+  padding-bottom: 1rem;
+}
+.shelf {
+  display: grid;
+  gap: 2rem;
+  padding: 2.6rem 0 1rem;
+}
+.tool {
+  background: var(--label);
+  border: 3px solid var(--ink);
+  padding: 1.5rem 1.4rem 1.6rem;
+  min-width: 0;
+}
+.pairs {
+  display: grid;
+  gap: 2rem;
+  align-items: stretch;
+}
+@media (min-width: 52rem) {
+  .pairs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tool {
+    padding: 1.7rem 1.8rem 1.9rem;
+  }
+}
+.tool-intro {
+  margin: 0.6rem 0 1.2rem;
+  max-width: 38rem;
 }
 .tool-intro {
   margin: 0.6rem 0 1.2rem;
@@ -1133,21 +1532,21 @@ table.ledger {
   :root {
     --row-h: 54px;
   }
-  .ask {
-    grid-template-columns: 1fr;
+  .tag-body {
+    padding: 3rem 1.1rem 1.2rem;
   }
-  .cur select {
-    width: 100%;
-    height: auto;
-  }
-  .note {
-    padding: 1.3rem 1.1rem 1.2rem;
-  }
-  .serial {
+  .stub {
     margin-left: -1.1rem;
     margin-right: -1.1rem;
     padding-left: 1.1rem;
     padding-right: 1.1rem;
+  }
+  .tool {
+    padding: 1.3rem 1rem 1.5rem;
+  }
+  .gun {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
   .opt-meta {
     display: none;
@@ -1214,3 +1613,4 @@ table.ledger {
     animation: none !important;
   }
 }
+

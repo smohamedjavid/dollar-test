@@ -8,6 +8,7 @@ const INK = '#15213B';
 const QUIET = '#475467';
 const PROMO = '#C8111B';
 const STICKER = '#FFE32B';
+const LINE = '#B4BCC4';
 const DISPLAY = '"Big Shoulders Display", "Arial Narrow", sans-serif';
 const SANS = '"Atkinson Hyperlegible Next", "Trebuchet MS", Verdana, sans-serif';
 
@@ -50,9 +51,34 @@ function wrap(ctx, text, maxWidth) {
   return lines;
 }
 
-// data: { coin, ev, cur, targetText, serial, url }
+function loadImage(src) {
+  return new Promise((resolve) => {
+    if (!src || !/^https:\/\//.test(src)) return resolve(null);
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.referrerPolicy = 'no-referrer';
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+// The tag outline: a rectangle with both top corners cut, like a shop price tag.
+function tagPath(ctx, x, y, w, h, cut) {
+  ctx.beginPath();
+  ctx.moveTo(x + cut, y);
+  ctx.lineTo(x + w - cut, y);
+  ctx.lineTo(x + w, y + cut);
+  ctx.lineTo(x + w, y + h);
+  ctx.lineTo(x, y + h);
+  ctx.lineTo(x, y + cut);
+  ctx.closePath();
+}
+
+// data: { coin, ev, cur, targetText, rows, host }
+// rows: [{ label, value, target }] the comparison lines shown on the tag.
 export async function drawCard(canvas, data) {
-  await fontsReady();
+  const [, logo] = await Promise.all([fontsReady(), loadImage(data.coin.image)]);
   const ctx = canvas.getContext('2d');
   const W = canvas.width;
   const H = canvas.height;
@@ -60,72 +86,75 @@ export async function drawCard(canvas, data) {
 
   ctx.fillStyle = SHELF;
   ctx.fillRect(0, 0, W, H);
-
-  // the shelf edge
   ctx.fillStyle = INK;
-  ctx.fillRect(0, 0, W, 14);
+  ctx.fillRect(0, 0, W, 12);
 
-  // the tag, with its punched hole
-  const tx = 36;
-  const ty = 44;
-  const tw = W - 72;
-  const th = H - 80;
+  // the tag, cut corners and a punched hole
+  const tx = 40;
+  const ty = 40;
+  const tw = W - 80;
+  const th = H - 70;
+  tagPath(ctx, tx, ty, tw, th, 40);
   ctx.fillStyle = LABEL;
-  ctx.fillRect(tx, ty, tw, th);
+  ctx.fill();
   ctx.strokeStyle = INK;
   ctx.lineWidth = 6;
-  ctx.strokeRect(tx, ty, tw, th);
+  ctx.lineJoin = 'miter';
+  ctx.stroke();
   ctx.beginPath();
-  ctx.arc(W - 84, ty + 40, 15, 0, Math.PI * 2);
+  ctx.arc(W / 2, ty + 34, 13, 0, Math.PI * 2);
   ctx.fillStyle = SHELF;
   ctx.fill();
   ctx.lineWidth = 4;
   ctx.stroke();
 
-  const left = 80;
-  const maxW = W - left * 2;
-  ctx.textBaseline = 'alphabetic';
+  const left = 96;
   ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
 
-  // wordmark: a small ink label
-  ctx.font = `900 34px ${DISPLAY}`;
-  const wm = 'Dollar Test';
-  const wmw = ctx.measureText(wm).width + 28;
-  ctx.fillStyle = INK;
-  ctx.fillRect(left, 74, wmw, 44);
-  ctx.fillStyle = LABEL;
-  ctx.fillText(wm, left + 14, 108);
-
+  // who: logo and the question
+  let titleX = left;
+  if (logo) {
+    const r = 40;
+    const cx = left + r;
+    const cy = 150;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(logo, cx - r, cy - r, r * 2, r * 2);
+    ctx.restore();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    titleX = left + r * 2 + 24;
+  }
   const title = `Can ${coin.name} reach ${data.targetText}?`;
   ctx.fillStyle = INK;
-  fitFont(ctx, title, 800, DISPLAY, maxW - 80, 70, 34);
-  ctx.fillText(title, left, 190);
+  fitFont(ctx, title, 800, DISPLAY, W - 96 - titleX, 84, 36);
+  ctx.fillText(title, titleX, 176);
 
   // the price itself
+  ctx.fillStyle = QUIET;
+  ctx.font = `700 27px ${SANS}`;
+  ctx.fillText(ev.already ? `All of ${coin.name} together is worth` : `At ${data.targetText}, all of ${coin.name} together would be worth`, left, 244);
+
   const num = ev.already ? F.money(coin.cap, cur) : F.money(ev.size, cur);
   ctx.fillStyle = PROMO;
-  fitFont(ctx, num, 900, DISPLAY, 640, 210, 70);
-  ctx.fillText(num, left, 350);
-
-  ctx.fillStyle = INK;
-  const sub = ev.already
-    ? `is what all of ${coin.name} is worth today`
-    : `is what all of ${coin.name} would be worth at ${data.targetText}`;
-  fitFont(ctx, sub, 400, SANS, maxW, 28, 18);
-  ctx.fillText(sub, left, 392);
-
-  ctx.font = `400 27px ${SANS}`;
-  const lines = wrap(ctx, ev.sentence, 940).slice(0, 3);
-  lines.forEach((l, i) => ctx.fillText(l, left, 440 + i * 34));
+  fitFont(ctx, num, 900, DISPLAY, 590, 190, 70);
+  ctx.fillText(num, left, 392);
 
   // the verdict sticker, stuck on at an angle
   ctx.save();
-  ctx.translate(W - 260, 296);
-  ctx.rotate((-4 * Math.PI) / 180);
-  ctx.font = `800 64px ${DISPLAY}`;
-  const size = fitFont(ctx, ev.stamp, 800, DISPLAY, 360, 64, 30);
-  const sw = ctx.measureText(ev.stamp).width + 56;
-  const sh = size + 34;
+  ctx.translate(W - 250, 312);
+  ctx.rotate((-5 * Math.PI) / 180);
+  const size = fitFont(ctx, ev.stamp, 800, DISPLAY, 340, 72, 30);
+  const sw = ctx.measureText(ev.stamp).width + 64;
+  const sh = size + 40;
+  ctx.fillStyle = 'rgba(21,33,59,0.18)';
+  ctx.fillRect(-sw / 2 + 5, -sh / 2 + 6, sw, sh);
   ctx.fillStyle = STICKER;
   ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
   ctx.fillStyle = INK;
@@ -133,9 +162,42 @@ export async function drawCard(canvas, data) {
   ctx.textBaseline = 'middle';
   ctx.fillText(ev.stamp, 0, 3);
   ctx.restore();
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+
+  // the sentence, then the comparison lines
+  ctx.fillStyle = INK;
+  ctx.font = `400 25px ${SANS}`;
+  const lines = wrap(ctx, ev.sentence, 560).slice(0, 4);
+  lines.forEach((l, i) => ctx.fillText(l, left, 440 + i * 32));
+
+  const rows = (data.rows || []).slice(0, 3);
+  const rx = 700;
+  const rw = W - 96 - rx;
+  rows.forEach((r, i) => {
+    const y = 436 + i * 40;
+    ctx.font = `${r.target ? 700 : 400} 21px ${SANS}`;
+    ctx.fillStyle = INK;
+    ctx.textAlign = 'left';
+    let label = r.label.replace(' (estimate)', '');
+    while (ctx.measureText(label).width > rw * 0.56 && label.length > 6) label = label.slice(0, -2);
+    if (label !== r.label.replace(' (estimate)', '')) label = `${label.trim()}…`;
+    ctx.fillText(label, rx, y);
+    ctx.font = `800 32px ${DISPLAY}`;
+    ctx.fillStyle = r.target ? PROMO : INK;
+    ctx.textAlign = 'right';
+    ctx.fillText(r.value, rx + rw, y + 2);
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(rx, y + 12);
+    ctx.lineTo(rx + rw, y + 12);
+    ctx.stroke();
+  });
+  ctx.textAlign = 'left';
 
   // the tear-off stub
-  const stubY = H - 112;
+  const stubY = H - 92;
   ctx.strokeStyle = INK;
   ctx.lineWidth = 3;
   ctx.setLineDash([14, 10]);
@@ -145,15 +207,12 @@ export async function drawCard(canvas, data) {
   ctx.stroke();
   ctx.setLineDash([]);
 
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = QUIET;
   ctx.font = `700 22px ${SANS}`;
-  ctx.fillText(data.serial, left, H - 62);
+  ctx.fillText('Dollar Test', left, H - 44);
   ctx.font = `400 22px ${SANS}`;
   ctx.textAlign = 'right';
-  ctx.fillText('Data by CoinGecko API', W - left, H - 70);
-  ctx.fillText(data.host || '', W - left, H - 44);
+  ctx.fillText(`Data by CoinGecko API${data.host ? `  |  ${data.host}` : ''}`, W - left, H - 44);
   ctx.textAlign = 'left';
 }
 

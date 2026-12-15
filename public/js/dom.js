@@ -49,7 +49,8 @@ export const reduceMotion = () =>
 export function morph(fn) {
   if (typeof document.startViewTransition === 'function' && !reduceMotion()) {
     try {
-      document.startViewTransition(fn);
+      const t = document.startViewTransition(fn);
+      for (const k of ['ready', 'finished', 'updateCallbackDone']) if (t && t[k] && t[k].catch) t[k].catch(() => {});
       return;
     } catch {
       /* fall through */

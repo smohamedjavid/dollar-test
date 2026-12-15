@@ -3,18 +3,17 @@
 import { h, fig, replaceKids, clear, restart, morph, reduceMotion } from './dom.js';
 import * as F from './format.js';
 import { api, loadRefs, describeError } from './api.js';
-import { coinFromDetail, coinFromOnchain, coinFromMarketRow, serialFor } from './model.js';
+import { coinFromDetail, coinFromOnchain, coinFromMarketRow } from './model.js';
 import { defaultTarget, evaluate } from './verdict.js';
 import { burnShare, oneInEvery, coinsLeft, monthsAtGrowth, yearlyMultiple, bestWindow, monthsInARow, pricedLike } from './mathx.js';
 import { parseState, serializeState } from './urlstate.js';
 import { classifyInput, SECRET_MESSAGE, isSolanaAddress } from './classify.js';
 import { createCombobox } from './combobox.js';
 import { renderLadder } from './ladder.js';
-import { rosetteSvg, lobesFor } from './ornament.js';
+import { createOdometer } from './odo.js';
 import { drawCard, canvasToBlob } from './share.js';
 import { checkWallet, sortRows, rowSummary } from './wallet.js';
 import { MAX_TARGET, MIN_TARGET } from './constants.js';
-import { pickTrending } from './trending.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -65,39 +64,27 @@ function say(el, text, bad = false) {
   el.classList.toggle('bad', !!bad);
 }
 
-// ---------- the specimen ----------
+// ---------- the example tag ----------
 
-// Before a coin is picked the note carries a worked example, the way a bank prints a specimen:
-// a real answer, from live numbers, for a coin most people have heard of.
-const SPECIMEN_COIN = 'bonk';
-const SPECIMEN_PLAIN = 'Pick a coin and this space turns into the answer: one number, one stamp, one sentence.';
-let specimen = null;
+// Before a coin is picked the tag shows a worked example, from live numbers, for a coin most people
+// have heard of. It is the same tag, printed the same way, so the first screen already answers the question.
+const EXAMPLE_COIN = 'bonk';
+let example = null;
 
-async function loadSpecimen() {
+async function loadExample() {
   const cur = S.cur;
-  if (specimen && specimen.cur === cur) return;
+  if (example && example.cur === cur) return;
   try {
-    const [refs, raw] = await Promise.all([loadRefs(cur), api.coin(SPECIMEN_COIN)]);
+    const [refs, raw] = await Promise.all([loadRefs(cur), api.coin(EXAMPLE_COIN)]);
     const coin = coinFromDetail(raw, cur);
     const ev = evaluate({ coin, target: 1, refs, cur });
     if (S.coin || S.cur !== cur || ev.already) return;
-    specimen = { cur };
-    $('specimen-target').textContent = F.money(ev.size, cur);
-    $('specimen-num').classList.add('long');
-    replaceKids(
-      $('specimen-text'),
-      h(
-        'span',
-        {},
-        'A specimen, worked out just now. ',
-        ev.sentence,
-        ' ',
-        h('button', { type: 'button', class: 'linklike', 'data-coin': SPECIMEN_COIN }, `See the whole test for ${coin.name}`),
-        ', or type your own coin above.',
-      ),
-    );
+    example = { cur };
+    document.body.dataset.state = 'empty';
+    document.body.dataset.demo = 'on';
+    renderTag({ coin, ev, refs, cur, now: coin.cap, tgt: F.target(1, cur), print: true, demo: true });
   } catch {
-    /* the plain note stays */
+    /* the tag stays blank until a coin is picked */
   }
 }
 
@@ -142,10 +129,12 @@ async function load({ animate = true } = {}) {
     setBusy(false);
     setState('empty');
     document.title = 'Dollar Test';
-    loadSpecimen();
+    $('h-coin').textContent = 'it';
+    loadExample();
     return;
   }
   const first = document.body.dataset.state !== 'ready';
+  delete document.body.dataset.demo;
   if (first) setState('loading');
   else setBusy(true);
   try {
@@ -273,11 +262,9 @@ function syncCurrencyUI() {
   $('target-input').classList.toggle('long', info.symbol.length > 1);
   const t = M.coin ? target() : 1;
   $('h-target').textContent = F.target(t, S.cur);
-  if (!specimen || specimen.cur !== S.cur) {
-    specimen = null;
-    $('specimen-target').textContent = F.target(1, S.cur);
-    $('specimen-num').classList.remove('long');
-    $('specimen-text').textContent = SPECIMEN_PLAIN;
+  if (example && example.cur !== S.cur) {
+    example = null;
+    delete document.body.dataset.demo;
   }
 }
 
@@ -331,10 +318,48 @@ function update() {
   scheduleCard();
 }
 
+const odometer = createOdometer($('odo'));
+let printTimer = 0;
+
 function renderNote(thump) {
-  const { coin, ev } = M;
-  const cur = S.cur;
-  const tgt = F.target(target(), cur);
+  const { coin, ev, refs } = M;
+  renderTag({ coin, ev, refs, cur: S.cur, now: basisCap(), tgt: F.target(target(), S.cur), print: thump, demo: false });
+}
+
+// The comparison lines on the tag: the coin today, the size it just passed (or the coin nearest in size),
+// and the coin at the target price.
+function compareRows({ coin, ev, cur, now, tgt }) {
+  if (ev.already) return [];
+  const rows = [{ label: `${coin.name} today`, value: F.money(now, cur) }];
+  if (ev.ref) rows.push({ label: shortLabel(ev.ref.key, ev.ref) + (ev.ref.estimate ? ' (estimate)' : ''), value: F.money(ev.ref.value, cur) });
+  else if (ev.near) rows.push({ label: `${ev.near.name} today`, value: F.money(ev.near.cap, cur) });
+  rows.push({ label: `${coin.name} at ${tgt}`, value: F.money(ev.size, cur), target: true });
+  return rows;
+}
+
+function renderCompare(rows, print) {
+  const ul = $('cmp');
+  const same = ul.children.length === rows.length;
+  if (same && !print) {
+    rows.forEach((r, i) => {
+      const li = ul.children[i];
+      li.firstChild.textContent = r.label;
+      li.lastChild.textContent = r.value;
+    });
+    return;
+  }
+  clear(ul);
+  rows.forEach((r, i) => {
+    const li = h('li', { class: r.target ? 'is-target' : '' }, h('span', { class: 'cmp-l' }, r.label), h('span', { class: 'cmp-v' }, r.value));
+    li.style.setProperty('--i', String(i));
+    ul.append(li);
+  });
+}
+
+function renderTag({ coin, ev, refs, cur, now, tgt, print = false, demo = false }) {
+  const calm = reduceMotion();
+  $('note').classList.toggle('is-demo', demo);
+  $('h-coin').textContent = demo ? 'it' : coin.name;
   $('coin-name').textContent = coin.symbol && coin.symbol.toLowerCase() !== coin.name.toLowerCase() ? `${coin.name} (${coin.symbol})` : coin.name;
   const rank = coin.rank ? `Ranked ${F.ordinal(coin.rank)} by size. ` : coin.source === 'onchain' ? 'Not on CoinGecko’s coin list. ' : '';
   $('coin-meta').textContent = `${rank}One coin costs ${F.price(coin.price, cur)}. All of it together is worth ${F.money(coin.cap, cur)}${coin.capKind === 'fdv' ? ' (counting every coin that exists)' : ''}.`;
@@ -348,28 +373,33 @@ function renderNote(thump) {
     $('portrait').hidden = true;
   }
 
-  const key = coin.key + S.cur;
-  if ($('rosette').dataset.key !== key) {
-    $('rosette').innerHTML = rosetteSvg(lobesFor(coin));
-    $('rosette').dataset.key = key;
-  }
-
+  const money = F.money(ev.size, cur);
   $('numeral-label').textContent = ev.already ? 'All of it together is worth' : `At ${tgt}, all of it together would be worth`;
-  $('numeral').textContent = F.money(ev.size, cur);
+  $('numeral-text').textContent = money;
+  odometer(money, { animate: print && !calm });
   $('numeral-sub').textContent = ev.already
     ? `One coin costs ${F.price(coin.price, cur)} today, which is above ${tgt}.`
     : `That is ${F.times(ev.multiple)} bigger than it is today.`;
   $('verdict').textContent = ev.sentence;
-  const notes = [...coin.notes];
-  if (S.basis === 'all') notes.push('This counts every coin that will exist, not only the ones in circulation.');
+  const notes = demo ? [] : [...coin.notes];
+  if (!demo && S.basis === 'all') notes.push('This counts every coin that will exist, not only the ones in circulation.');
   $('caveat').textContent = notes.join(' ');
-  $('serial').textContent = serialFor(coin);
+  renderCompare(compareRows({ coin, ev, cur, now, tgt }), print);
 
   const stamp = $('stamp');
   stamp.textContent = ev.stamp;
   stamp.setAttribute('aria-label', `Verdict: ${ev.stamp}`);
-  if (thump && !reduceMotion()) restart(stamp, 'thump');
-  else if (lastTier != null && lastTier !== ev.tier && !reduceMotion()) restart(stamp, 'tap');
+  const tag = $('note');
+  clearTimeout(printTimer);
+  if (print && !calm) {
+    tag.classList.remove('print', 'printed');
+    void tag.offsetWidth;
+    tag.classList.add('print');
+    printTimer = setTimeout(() => tag.classList.replace('print', 'printed'), 3200);
+  } else if (!tag.classList.contains('print')) {
+    tag.classList.add('printed');
+    if (lastTier != null && lastTier !== ev.tier && !calm && !demo) restart(stamp, 'tap');
+  }
   lastTier = ev.tier;
 }
 
@@ -607,21 +637,41 @@ async function drawShareCard() {
       ev: M.ev,
       cur: S.cur,
       targetText: F.target(target(), S.cur),
-      serial: serialFor(M.coin),
-      host: location.host,
+      rows: compareRows({ coin: M.coin, ev: M.ev, cur: S.cur, now: basisCap(), tgt: F.target(target(), S.cur) }),
+      host: /^(localhost|127\.|\[::1\])/.test(location.hostname) ? '' : location.host,
     });
   } catch {
     /* the card is a bonus; the page works without it */
   }
 }
 
-async function copyLink(hintEl) {
+// A button says what it did for a moment: the icon turns into a tick and the words change.
+function flash(btn, text) {
+  if (!btn) return;
+  const t = btn.querySelector('.act-text');
+  const u = btn.querySelector('use');
+  if (!t || !u) return;
+  if (!btn._was) btn._was = { text: t.textContent, icon: u.getAttribute('href') };
+  t.textContent = text;
+  u.setAttribute('href', '#i-check');
+  btn.classList.add('done');
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => {
+    t.textContent = btn._was.text;
+    u.setAttribute('href', btn._was.icon);
+    btn.classList.remove('done');
+    btn._was = null;
+  }, 1900);
+}
+
+async function copyLink(hintEl, btn) {
   clearTimeout(urlTimer);
   pushUrl(true);
   const url = location.href;
   try {
     await navigator.clipboard.writeText(url);
     say(hintEl, 'Link copied. It opens this same answer.');
+    flash(btn, 'Link copied');
   } catch {
     const ta = h('textarea', { 'aria-hidden': 'true', readonly: true });
     ta.value = url;
@@ -637,14 +687,18 @@ async function copyLink(hintEl) {
     }
     ta.remove();
     say(hintEl, ok ? 'Link copied. It opens this same answer.' : `Copy this link by hand: ${url}`, !ok);
+    if (ok) flash(btn, 'Link copied');
   }
 }
 
-async function savePicture() {
-  const hint = $('share-hint');
+async function pictureBlob() {
+  await drawShareCard();
+  return canvasToBlob($('card'));
+}
+
+async function savePicture(hint, btn) {
   try {
-    await drawShareCard();
-    const blob = await canvasToBlob($('card'));
+    const blob = await pictureBlob();
     const url = URL.createObjectURL(blob);
     const a = h('a', { href: url, download: `dollar-test-${F.fileSlug(M.coin.id || M.coin.symbol)}.png` });
     document.body.append(a);
@@ -652,23 +706,31 @@ async function savePicture() {
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     say(hint, 'Picture saved to your downloads.');
+    flash(btn, 'Picture saved');
   } catch {
     say(hint, 'We could not make the picture on this device. Copy the link instead.', true);
   }
 }
 
-async function nativeShare() {
-  const hint = $('share-hint');
+// Phones open the share sheet with the picture attached; everything else downloads it.
+let canShareFiles = false;
+
+async function sharePicture(hint, btn) {
+  if (!canShareFiles) return savePicture(hint, btn);
   try {
-    await drawShareCard();
-    const blob = await canvasToBlob($('card'));
-    const file = new File([blob], 'dollar-test.png', { type: 'image/png' });
+    const blob = await pictureBlob();
+    const file = new File([blob], `dollar-test-${F.fileSlug(M.coin.id || M.coin.symbol)}.png`, { type: 'image/png' });
     clearTimeout(urlTimer);
     pushUrl(true);
-    await navigator.share({ files: [file], title: document.title, url: location.href });
+    await navigator.share({
+      files: [file],
+      title: document.title,
+      text: `Can ${M.coin.name} reach ${F.target(target(), S.cur)}? ${M.ev.stamp}. ${location.href}`,
+    });
   } catch (err) {
     if (err && err.name === 'AbortError') return;
-    say(hint, 'Sharing did not go through. Save the picture or copy the link instead.', true);
+    say(hint, 'Sharing did not go through, so we saved the picture instead.');
+    savePicture(hint, btn);
   }
 }
 
@@ -936,20 +998,23 @@ function wire() {
   wireGrowth();
   wireWallet();
 
-  $('btn-copy').addEventListener('click', () => copyLink($('copy-hint')));
-  $('btn-jump-share').addEventListener('click', () => {
-    $('share').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
-  });
-  $('share-copy').addEventListener('click', () => copyLink($('share-hint')));
-  $('share-save').addEventListener('click', savePicture);
-  $('share-native').addEventListener('click', nativeShare);
   try {
     const probe = new File([new Blob(['x'])], 'x.png', { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [probe] })) $('share-native').hidden = false;
+    const phone = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+    canShareFiles = phone && !!(navigator.share && navigator.canShare && navigator.canShare({ files: [probe] }));
   } catch {
-    /* no native share */
+    canShareFiles = false;
   }
-
+  document.querySelectorAll('[data-act="picture"]').forEach((b) => {
+    b.querySelector('.act-text').textContent = canShareFiles ? 'Share picture' : 'Download picture';
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-act]');
+    if (!b) return;
+    const hint = b.closest('.stub') ? $('copy-hint') : $('share-hint');
+    if (b.dataset.act === 'link') copyLink(hint, b);
+    else sharePicture(hint, b);
+  });
   $('problem-retry').addEventListener('click', () => load({ animate: true }));
   window.addEventListener('online', () => {
     if (document.body.dataset.state === 'error') load({ animate: true });
@@ -972,23 +1037,7 @@ function setLocaleFromBrowser() {
   F.setLocale(l);
 }
 
-async function loadTrending() {
-  try {
-    const list = pickTrending(await api.trending(), 6);
-    if (list.length < 3) return;
-    const box = $('trending-list');
-    clear(box);
-    list.forEach((t, i) => box.append(i ? ', ' : '', h('button', { type: 'button', class: 'linklike', 'data-coin': t.address }, t.name)));
-    box.append('.');
-    $('trending-label').textContent = 'Trading on Solana right now:';
-  } catch {
-    /* keep the fixed list */
-  }
-}
-
 function start() {
-  loadTrending();
-  $('specimen-rosette').innerHTML = rosetteSvg(8);
   wire();
   syncCurrencyUI();
   load({ animate: true });
