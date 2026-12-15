@@ -114,7 +114,7 @@ public/js/       format, verdict, mathx, classify, urlstate, model: pure logic w
 test/            node --test
 ```
 
-No framework, no bundler, no CSS library, no analytics, no third-party scripts. Fonts (Bodoni Moda and Public Sans, SIL Open Font License) are self-hosted from the `@fontsource` packages.
+No framework, no bundler, no CSS library, no analytics, no third-party scripts. Fonts (Big Shoulders Display and Atkinson Hyperlegible Next, SIL Open Font License) are self-hosted from the `@fontsource` packages.
 
 ## Limits, honestly
 

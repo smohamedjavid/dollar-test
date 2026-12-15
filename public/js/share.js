@@ -1,24 +1,24 @@
 // The share card: drawn on a canvas, saved as a PNG. Nothing leaves the device.
-import { wavePoints, rosettePaths, lobesFor } from './ornament.js';
+// It is the price tag from the page: white label on a grey shelf, promo-red price, yellow verdict sticker.
 import * as F from './format.js';
 
-const PAPER = '#EEF3E6';
-const GREEN = '#1F4D3A';
-const INK = '#12211A';
-const QUIET = '#4F6459';
-const OX = '#7A1F1F';
-const LINE = '#A3BBA9';
-const DISPLAY = '"Bodoni Moda", "Bodoni 72", Didot, Georgia, serif';
-const SANS = '"Public Sans", system-ui, sans-serif';
+const SHELF = '#E6E9EB';
+const LABEL = '#FFFFFF';
+const INK = '#15213B';
+const QUIET = '#475467';
+const PROMO = '#C8111B';
+const STICKER = '#FFE32B';
+const DISPLAY = '"Big Shoulders Display", "Arial Narrow", sans-serif';
+const SANS = '"Atkinson Hyperlegible Next", "Trebuchet MS", Verdana, sans-serif';
 
 async function fontsReady() {
   if (!document.fonts || !document.fonts.load) return;
   try {
     await Promise.all([
-      document.fonts.load(`500 80px ${DISPLAY}`),
-      document.fonts.load(`700 40px ${DISPLAY}`),
+      document.fonts.load(`900 80px ${DISPLAY}`),
+      document.fonts.load(`800 40px ${DISPLAY}`),
       document.fonts.load(`400 28px ${SANS}`),
-      document.fonts.load(`600 28px ${SANS}`),
+      document.fonts.load(`700 28px ${SANS}`),
     ]);
   } catch {
     /* draw with whatever is available */
@@ -50,26 +50,6 @@ function wrap(ctx, text, maxWidth) {
   return lines;
 }
 
-function band(ctx, y, w) {
-  ctx.save();
-  ctx.strokeStyle = GREEN;
-  ctx.lineWidth = 1;
-  for (let i = 0; i < 5; i++) {
-    const pts = wavePoints(w, y + 10, 7, 96, (Math.PI * 2 * i) / 5, 3);
-    ctx.beginPath();
-    pts.forEach(([x, py], n) => (n ? ctx.lineTo(x, py) : ctx.moveTo(x, py)));
-    ctx.stroke();
-  }
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(0, y + 0.5);
-  ctx.lineTo(w, y + 0.5);
-  ctx.moveTo(0, y + 19.5);
-  ctx.lineTo(w, y + 19.5);
-  ctx.stroke();
-  ctx.restore();
-}
-
 // data: { coin, ev, cur, targetText, serial, url }
 export async function drawCard(canvas, data) {
   await fontsReady();
@@ -78,101 +58,102 @@ export async function drawCard(canvas, data) {
   const H = canvas.height;
   const { coin, ev, cur } = data;
 
-  ctx.fillStyle = PAPER;
+  ctx.fillStyle = SHELF;
   ctx.fillRect(0, 0, W, H);
 
-  // rosette behind the numeral
-  ctx.save();
-  ctx.translate(W - 250, 250);
-  ctx.strokeStyle = LINE;
-  ctx.lineWidth = 1.1;
-  const s = 1.5;
-  ctx.scale(s, s);
-  ctx.lineWidth = 1.1 / s;
-  for (const d of rosettePaths(lobesFor(coin))) ctx.stroke(new Path2D(d));
+  // the shelf edge
+  ctx.fillStyle = INK;
+  ctx.fillRect(0, 0, W, 14);
+
+  // the tag, with its punched hole
+  const tx = 36;
+  const ty = 44;
+  const tw = W - 72;
+  const th = H - 80;
+  ctx.fillStyle = LABEL;
+  ctx.fillRect(tx, ty, tw, th);
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 6;
+  ctx.strokeRect(tx, ty, tw, th);
   ctx.beginPath();
-  ctx.arc(0, 0, 156, 0, Math.PI * 2);
+  ctx.arc(W - 84, ty + 40, 15, 0, Math.PI * 2);
+  ctx.fillStyle = SHELF;
+  ctx.fill();
+  ctx.lineWidth = 4;
   ctx.stroke();
-  ctx.restore();
 
-  band(ctx, 14, W);
-  band(ctx, H - 34, W);
-
-  ctx.strokeStyle = GREEN;
-  ctx.lineWidth = 3;
-  ctx.strokeRect(36, 52, W - 72, H - 104);
-  ctx.lineWidth = 1;
-  ctx.strokeRect(46, 62, W - 92, H - 124);
-
-  const left = 78;
+  const left = 80;
   const maxW = W - left * 2;
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = GREEN;
-  fitFont(ctx, 'Dollar Test', 700, DISPLAY, 300, 34);
-  ctx.fillText('Dollar Test', left, 112);
+  ctx.textAlign = 'left';
+
+  // wordmark: a small ink label
+  ctx.font = `900 34px ${DISPLAY}`;
+  const wm = 'Dollar Test';
+  const wmw = ctx.measureText(wm).width + 28;
+  ctx.fillStyle = INK;
+  ctx.fillRect(left, 74, wmw, 44);
+  ctx.fillStyle = LABEL;
+  ctx.fillText(wm, left + 14, 108);
 
   const title = `Can ${coin.name} reach ${data.targetText}?`;
-  fitFont(ctx, title, 700, DISPLAY, maxW, 52, 28);
-  ctx.fillText(title, left, 176);
+  ctx.fillStyle = INK;
+  fitFont(ctx, title, 800, DISPLAY, maxW - 80, 70, 34);
+  ctx.fillText(title, left, 190);
 
+  // the price itself
   const num = ev.already ? F.money(coin.cap, cur) : F.money(ev.size, cur);
-  // Kept clear of the stamp, which sits in the rosette on the right.
-  fitFont(ctx, num, 500, DISPLAY, 620, 150, 60);
-  ctx.fillStyle = GREEN;
-  ctx.fillText(num, left, 320);
+  ctx.fillStyle = PROMO;
+  fitFont(ctx, num, 900, DISPLAY, 640, 210, 70);
+  ctx.fillText(num, left, 350);
 
   ctx.fillStyle = INK;
-  ctx.font = `400 28px ${SANS}`;
   const sub = ev.already
     ? `is what all of ${coin.name} is worth today`
     : `is what all of ${coin.name} would be worth at ${data.targetText}`;
-  fitFont(ctx, sub, 400, SANS, maxW - 200, 28, 18);
-  ctx.fillText(sub, left, 364);
+  fitFont(ctx, sub, 400, SANS, maxW, 28, 18);
+  ctx.fillText(sub, left, 392);
 
-  ctx.fillStyle = INK;
   ctx.font = `400 27px ${SANS}`;
-  const lines = wrap(ctx, ev.sentence, 700).slice(0, 4);
-  lines.forEach((l, i) => ctx.fillText(l, left, 420 + i * 36));
+  const lines = wrap(ctx, ev.sentence, 940).slice(0, 3);
+  lines.forEach((l, i) => ctx.fillText(l, left, 440 + i * 34));
 
-  // The stamp, pressed onto the rosette like a seal, away from every line of text
+  // the verdict sticker, stuck on at an angle
   ctx.save();
-  ctx.translate(W - 250, 250);
-  ctx.rotate((-6 * Math.PI) / 180);
-  ctx.font = `600 40px ${SANS}`;
-  const sw = Math.min(ctx.measureText(ev.stamp).width + 44, 430);
-  fitFont(ctx, ev.stamp, 600, SANS, sw - 44, 40, 22);
-  ctx.strokeStyle = OX;
-  ctx.fillStyle = OX;
-  ctx.lineWidth = 5;
-  ctx.globalAlpha = 0.92;
-  ctx.strokeRect(-sw / 2, -34, sw, 68);
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(-sw / 2 - 6, -40, sw + 12, 80);
+  ctx.translate(W - 260, 296);
+  ctx.rotate((-4 * Math.PI) / 180);
+  ctx.font = `800 64px ${DISPLAY}`;
+  const size = fitFont(ctx, ev.stamp, 800, DISPLAY, 360, 64, 30);
+  const sw = ctx.measureText(ev.stamp).width + 56;
+  const sh = size + 34;
+  ctx.fillStyle = STICKER;
+  ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
+  ctx.fillStyle = INK;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(ev.stamp, 0, 2);
+  ctx.fillText(ev.stamp, 0, 3);
   ctx.restore();
+
+  // the tear-off stub
+  const stubY = H - 112;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 3;
+  ctx.setLineDash([14, 10]);
+  ctx.beginPath();
+  ctx.moveTo(tx, stubY);
+  ctx.lineTo(tx + tw, stubY);
+  ctx.stroke();
+  ctx.setLineDash([]);
 
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = GREEN;
-  ctx.font = `700 24px ${DISPLAY}`;
-  try {
-    ctx.letterSpacing = '3px';
-  } catch {
-    /* older canvas */
-  }
-  ctx.fillText(data.serial, left, H - 86);
-  try {
-    ctx.letterSpacing = '0px';
-  } catch {
-    /* older canvas */
-  }
   ctx.fillStyle = QUIET;
+  ctx.font = `700 22px ${SANS}`;
+  ctx.fillText(data.serial, left, H - 62);
   ctx.font = `400 22px ${SANS}`;
   ctx.textAlign = 'right';
-  ctx.fillText('Data by CoinGecko API', W - left, H - 86);
-  ctx.fillText(data.host || '', W - left, H - 58);
+  ctx.fillText('Data by CoinGecko API', W - left, H - 70);
+  ctx.fillText(data.host || '', W - left, H - 44);
   ctx.textAlign = 'left';
 }
 

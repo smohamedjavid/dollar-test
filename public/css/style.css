@@ -1,81 +1,99 @@
-/* Dollar Test. One sheet of note paper. Engraving green for ink, oxblood only for the stamp. */
+/* Dollar Test. The question is about a price, so the page borrows from the shop shelf:
+   a white price tag on a grey shelf edge, one fluorescent sticker, one promo red. */
 
 @font-face {
-  font-family: "Bodoni Moda";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/bodoni-moda-latin-500-normal.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Bodoni Moda";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/bodoni-moda-latin-ext-500-normal.woff2) format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Bodoni Moda";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/bodoni-moda-latin-700-normal.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Bodoni Moda";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/bodoni-moda-latin-ext-700-normal.woff2) format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Public Sans";
+  font-family: "Atkinson Hyperlegible Next";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(/fonts/public-sans-latin-400-normal.woff2) format("woff2");
+  src: url(/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Public Sans";
+  font-family: "Atkinson Hyperlegible Next";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(/fonts/public-sans-latin-ext-400-normal.woff2) format("woff2");
+  src: url(/fonts/atkinson-hyperlegible-next-latin-ext-400-normal.woff2) format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Public Sans";
+  font-family: "Atkinson Hyperlegible Next";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(/fonts/public-sans-latin-600-normal.woff2) format("woff2");
+  src: url(/fonts/atkinson-hyperlegible-next-latin-600-normal.woff2) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Public Sans";
+  font-family: "Atkinson Hyperlegible Next";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(/fonts/public-sans-latin-ext-600-normal.woff2) format("woff2");
+  src: url(/fonts/atkinson-hyperlegible-next-latin-ext-600-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/atkinson-hyperlegible-next-latin-ext-700-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/big-shoulders-display-latin-ext-800-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(/fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(/fonts/big-shoulders-display-latin-ext-900-normal.woff2) format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 :root {
-  --paper: #eef3e6;
-  --green: #1f4d3a;
-  --ink: #12211a;
-  --quiet: #4f6459; /* the quiet green-grey, deepened a touch so small text passes AA on paper and wash */
-  --oxblood: #7a1f1f;
-  --wash: #dce7d2;
-  --line: #a3bba9;
-  --display: "Bodoni Moda", "Bodoni 72", Didot, "Playfair Display", Georgia, serif;
-  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --col: 46rem;
+  --shelf: #e6e9eb; /* the shelf: cool grey, the page */
+  --label: #ffffff; /* label stock: the price tag */
+  --ink: #15213b; /* marker ink */
+  --sticker: #ffe32b; /* the fluorescent sticker: verdict, primary action, slider handle */
+  --promo: #c8111b; /* promo red: the price itself, and what is wrong */
+  --quiet: #475467; /* small print */
+  --line: #b4bcc4;
+  --wash: #d3d9de;
+  --display: "Big Shoulders Display", "Arial Narrow", "Helvetica Neue Condensed", sans-serif;
+  --sans: "Atkinson Hyperlegible Next", "Trebuchet MS", Verdana, sans-serif;
+  --col: 48rem;
   --gutter: 16px;
   --row-h: 56px;
   color-scheme: light;
@@ -88,7 +106,7 @@
 }
 
 html {
-  background: var(--paper);
+  background: var(--shelf);
   color: var(--ink);
   font: 400 17px/1.55 var(--sans);
   -webkit-text-size-adjust: 100%;
@@ -98,7 +116,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--shelf);
   min-height: 100vh;
 }
 
@@ -128,8 +146,8 @@ body {
   position: absolute;
   left: 8px;
   top: -4rem;
-  background: var(--green);
-  color: var(--paper);
+  background: var(--ink);
+  color: var(--label);
   padding: 0.6rem 1rem;
   z-index: 50;
 }
@@ -143,77 +161,85 @@ body {
   padding: 0 var(--gutter);
 }
 
-/* Engraved bands: one ornament family, used the same way everywhere */
+strong {
+  font-weight: 700;
+}
+
+/* The shelf edge: a plain ink strip at the very top and above the footer */
 .band {
-  height: 20px;
-  background: url(/img/band.svg) repeat-x left center;
-  background-size: 96px 20px;
-  margin-top: 14px;
+  height: 8px;
+  background: var(--ink);
 }
 
 .mast {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 1rem;
   padding: 1rem 0 0.4rem;
 }
 .wordmark {
-  font: 700 1.5rem/1 var(--display);
-  color: var(--green);
+  font: 900 1.7rem/1 var(--display);
+  color: var(--label);
+  background: var(--ink);
   text-decoration: none;
+  padding: 0.18em 0.5em 0.12em;
+  letter-spacing: 0.01em;
+}
+.wordmark:hover {
+  background: var(--promo);
 }
 .mast-link {
-  color: var(--green);
   font-size: 0.95rem;
 }
 
 a {
-  color: var(--green);
+  color: var(--ink);
   text-underline-offset: 0.18em;
-  text-decoration-thickness: 1px;
-}
-a:hover {
   text-decoration-thickness: 2px;
+}
+a:hover,
+.linklike:hover {
+  background: var(--sticker);
 }
 
 :focus-visible {
-  outline: 3px solid var(--green);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
 h1,
 h2 {
-  color: var(--green);
+  color: var(--ink);
   margin: 0;
   font-family: var(--display);
 }
 h1 {
-  font-weight: 500;
-  font-size: clamp(2.5rem, 9vw, 4.4rem);
-  line-height: 1;
-  letter-spacing: -0.015em;
-  margin-top: 1.4rem;
+  font-weight: 900;
+  font-size: clamp(3.4rem, 15vw, 6.6rem);
+  line-height: 0.88;
+  letter-spacing: -0.005em;
+  margin-top: 1.6rem;
 }
 h2 {
-  font-weight: 700;
-  font-size: clamp(1.65rem, 5vw, 2.15rem);
-  line-height: 1.1;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 7vw, 3rem);
+  line-height: 0.95;
 }
 
 .lede {
   font-size: 1.12rem;
-  max-width: 36rem;
-  margin: 1rem 0 1.6rem;
+  max-width: 35rem;
+  margin: 1.1rem 0 1.6rem;
 }
 
 .notice {
-  background: var(--wash);
+  background: var(--label);
   padding: 0.8rem 1rem;
-  border: 2px solid var(--green);
+  border: 2px solid var(--ink);
 }
 
-/* The ask: a field like the face value of a note */
+/* The ask */
 .ask {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -222,10 +248,10 @@ h2 {
 }
 label {
   display: block;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
   margin-bottom: 0.35rem;
-  color: var(--green);
+  color: var(--ink);
 }
 .big-input,
 .mid-input,
@@ -233,8 +259,8 @@ select,
 .num-wrap input {
   font: 400 1.05rem/1.3 var(--sans);
   color: var(--ink);
-  background: var(--paper);
-  border: 2px solid var(--green);
+  background: var(--label);
+  border: 2px solid var(--ink);
   border-radius: 0;
   padding: 0.7rem 0.85rem;
   width: 100%;
@@ -243,8 +269,6 @@ select,
 .big-input {
   font-size: 1.35rem;
   padding: 0.95rem 1rem;
-  outline: 1px solid var(--green);
-  outline-offset: -7px;
 }
 .big-input::placeholder,
 .mid-input::placeholder {
@@ -254,13 +278,13 @@ select,
 .mid-input:focus-visible,
 select:focus-visible,
 .num-wrap input:focus-visible {
-  outline: 3px solid var(--green);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
-  background: #fff;
+  background: var(--label);
 }
 select {
   padding-right: 2rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231F4D3A' stroke-width='2'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2315213B' stroke-width='2'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.8rem center;
   cursor: pointer;
@@ -282,8 +306,8 @@ select {
   margin: 0;
   padding: 0;
   list-style: none;
-  background: var(--paper);
-  border: 2px solid var(--green);
+  background: var(--label);
+  border: 2px solid var(--ink);
   border-top-width: 1px;
   max-height: 23rem;
   overflow-y: auto;
@@ -299,31 +323,32 @@ select {
 .options li:last-child {
   border-bottom: 0;
 }
-.options li[aria-selected="true"],
 .options li:hover {
-  background: var(--wash);
+  background: var(--shelf);
 }
 .options li[aria-selected="true"] {
-  outline: 2px solid var(--green);
+  background: var(--sticker);
+  outline: 2px solid var(--ink);
   outline-offset: -2px;
 }
 .options img {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  filter: grayscale(1) contrast(1.1);
-  mix-blend-mode: multiply;
   flex: none;
-  background: var(--wash);
+  background: var(--shelf);
 }
 .opt-name {
-  font-weight: 600;
+  font-weight: 700;
 }
 .opt-meta {
   color: var(--quiet);
   font-size: 0.9rem;
   margin-left: auto;
   white-space: nowrap;
+}
+.options li[aria-selected="true"] .opt-meta {
+  color: var(--ink);
 }
 .options .opt-empty {
   cursor: default;
@@ -337,8 +362,8 @@ select {
   font-size: 0.95rem;
 }
 .hint.bad {
-  color: var(--oxblood);
-  font-weight: 600;
+  color: var(--promo);
+  font-weight: 700;
 }
 
 .tryit {
@@ -348,38 +373,35 @@ select {
 }
 .linklike {
   font: inherit;
-  color: var(--green);
+  color: var(--ink);
   background: none;
   border: 0;
-  padding: 0.1em 0.05em;
+  padding: 0.1em 0.15em;
   text-decoration: underline;
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.18em;
   cursor: pointer;
 }
-.linklike:hover {
-  text-decoration-thickness: 2px;
-}
 
 .btn {
-  font: 600 1rem/1.2 var(--sans);
-  color: var(--green);
-  background: var(--paper);
-  border: 2px solid var(--green);
+  font: 700 1rem/1.2 var(--sans);
+  color: var(--ink);
+  background: var(--label);
+  border: 2px solid var(--ink);
   padding: 0.7rem 1.1rem;
   cursor: pointer;
   border-radius: 0;
 }
 .btn:hover {
-  background: var(--green);
-  color: var(--paper);
+  background: var(--ink);
+  color: var(--label);
 }
 .btn-solid {
-  background: var(--green);
-  color: var(--paper);
+  background: var(--sticker);
 }
 .btn-solid:hover {
   background: var(--ink);
-  border-color: var(--ink);
+  color: var(--sticker);
 }
 .btn[disabled] {
   opacity: 0.55;
@@ -388,7 +410,7 @@ select {
 
 /* The answer: states */
 .answer {
-  margin-top: 1.4rem;
+  margin-top: 1.6rem;
 }
 .answer > * {
   display: none;
@@ -417,22 +439,27 @@ body[data-state="error"] .when-coin .when-empty {
   color: var(--quiet);
 }
 
+/* The tag, blank: a die-cut outline waiting for a price */
 .specimen {
   position: relative;
-  overflow: hidden;
-  border: 2px solid var(--line);
-  padding: 1.2rem 1.2rem 1.3rem;
+  background: var(--label);
+  border: 3px dashed var(--ink);
+  padding: 1.9rem 1.3rem 1.4rem;
 }
-.specimen .rosette-slot {
-  left: auto;
-  right: -5rem;
-  top: -4rem;
-  width: 22rem;
+.specimen::after,
+.note::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--shelf);
+  border: 2px solid var(--ink);
 }
-.specimen .specimen-num,
-.specimen p {
-  position: relative;
-  z-index: 1;
+.rosette-slot {
+  display: none;
 }
 .scale-note {
   margin: 0.5rem 0 0;
@@ -440,17 +467,17 @@ body[data-state="error"] .when-coin .when-empty {
   font-size: 0.92rem;
 }
 .specimen-num {
-  font: 500 clamp(4rem, 17vw, 7.5rem)/0.9 var(--display);
-  color: var(--green);
-  margin: 0 0 0.6rem;
+  font: 900 clamp(5rem, 24vw, 9.5rem)/0.85 var(--display);
+  color: var(--promo);
+  margin: 0 0 0.7rem;
 }
 .specimen p:last-child {
   margin: 0;
   max-width: 34rem;
 }
 .specimen-num.long {
-  font-size: clamp(2.4rem, 10.5vw, 5.5rem);
-  line-height: 1;
+  font-size: clamp(3rem, 14vw, 6.5rem);
+  line-height: 0.9;
   white-space: nowrap;
 }
 /* Before a coin is picked the tools have nothing to work on, so they wait off the page. */
@@ -468,13 +495,14 @@ body[data-state="empty"] .then-line {
 }
 
 .problem {
-  border: 2px solid var(--oxblood);
+  background: var(--label);
+  border: 3px solid var(--promo);
   padding: 1.1rem 1.2rem;
 }
 .problem-title {
-  font: 700 1.35rem/1.2 var(--display);
+  font: 800 1.9rem/1 var(--display);
   margin: 0 0 0.4rem;
-  color: var(--oxblood);
+  color: var(--promo);
 }
 
 .skel {
@@ -491,7 +519,7 @@ body[data-state="empty"] .then-line {
   max-width: 14rem;
 }
 .skel-num {
-  height: 4.4rem;
+  height: 5rem;
   max-width: 28rem;
   margin: 1.2rem 0;
 }
@@ -501,41 +529,38 @@ body[data-state="empty"] .then-line {
   }
 }
 
-/* The note */
+/* The price tag: the answer */
 .note {
   position: relative;
-  background: var(--wash);
-  border: 2px solid var(--green);
-  outline: 1px solid var(--green);
-  outline-offset: -8px;
-  padding: 1.6rem 1.5rem 1.4rem;
-  overflow: hidden;
+  background: var(--label);
+  border: 3px solid var(--ink);
+  padding: 1.5rem 1.5rem 1.4rem;
 }
 .note-top {
   display: flex;
   gap: 1rem;
   align-items: center;
+  padding-right: 2.4rem; /* clear of the punched hole */
 }
 .portrait {
   margin: 0;
   flex: none;
-  width: 72px;
-  height: 88px;
-  border: 2px solid var(--green);
-  border-radius: 50% / 50%;
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
   overflow: hidden;
-  background: var(--paper);
+  background: var(--shelf);
 }
 .portrait img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.15);
-  mix-blend-mode: multiply;
+  display: block;
 }
 .coin-name {
-  font: 700 clamp(1.5rem, 5vw, 2rem)/1.05 var(--display);
-  color: var(--green);
+  font: 800 clamp(2rem, 7vw, 2.6rem)/0.95 var(--display);
+  color: var(--ink);
   margin: 0;
 }
 .coin-meta {
@@ -546,39 +571,20 @@ body[data-state="empty"] .then-line {
 
 .numeral-wrap {
   position: relative;
-  margin: 1.4rem 0 0.2rem;
-}
-.rosette-slot {
-  position: absolute;
-  left: -2.5rem;
-  top: -2.2rem;
-  width: min(23rem, 92vw);
-  pointer-events: none;
-  z-index: 0;
-}
-.rosette {
-  display: block;
-  width: 100%;
-  height: auto;
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 0.7;
+  margin: 1.3rem 0 0.2rem;
 }
 .numeral-label,
 .numeral,
 .numeral-sub {
-  position: relative;
-  z-index: 1;
   margin: 0;
 }
 .numeral-label {
   font-size: 1rem;
 }
 .numeral {
-  font: 500 clamp(2.7rem, 11.5vw, 5.6rem)/1 var(--display);
-  color: var(--green);
-  letter-spacing: -0.02em;
-  margin: 0.15rem 0 0.35rem;
+  font: 900 clamp(4rem, 19vw, 9rem)/0.88 var(--display);
+  color: var(--promo);
+  margin: 0.75rem 0 0.6rem;
   overflow-wrap: anywhere;
 }
 .numeral-sub {
@@ -586,30 +592,24 @@ body[data-state="empty"] .then-line {
 }
 .fig {
   font-family: var(--display);
-  font-weight: 700;
-  color: var(--green);
-  font-size: 1.12em;
+  font-weight: 800;
+  font-size: 1.2em;
   white-space: nowrap;
 }
 
+/* The sticker: the verdict, slapped on the tag */
 .stamp {
-  position: relative;
-  z-index: 2;
   display: block;
   width: fit-content;
-  max-width: calc(100% - 1.2rem);
-  margin: 1.5rem 0.6rem 1.7rem auto;
-  font: 600 clamp(1.05rem, 3.8vw, 1.5rem)/1.1 var(--sans);
-  color: var(--oxblood);
-  border: 3px solid var(--oxblood);
-  outline: 1px solid var(--oxblood);
-  outline-offset: 2px;
-  padding: 0.3em 0.65em 0.35em;
-  transform: rotate(-6deg);
-  transform-origin: 70% 60%;
-  filter: url(#rough);
-  mix-blend-mode: multiply;
-  opacity: 0.93;
+  max-width: calc(100% - 0.4rem);
+  margin: 1.3rem 0 1.4rem 0;
+  font: 800 clamp(1.5rem, 6vw, 2.2rem)/1 var(--display);
+  color: var(--ink);
+  background: var(--sticker);
+  border-radius: 3px;
+  padding: 0.28em 0.6em 0.22em;
+  transform: rotate(-3deg);
+  transform-origin: 30% 60%;
   text-align: center;
 }
 .stamp.thump {
@@ -620,24 +620,24 @@ body[data-state="empty"] .then-line {
 }
 @keyframes thump {
   0% {
-    transform: rotate(-6deg) scale(1.9);
+    transform: rotate(-3deg) scale(1.9);
     opacity: 0;
   }
   58% {
-    transform: rotate(-6deg) scale(0.93);
+    transform: rotate(-3deg) scale(0.93);
     opacity: 1;
   }
   100% {
-    transform: rotate(-6deg) scale(1);
-    opacity: 0.93;
+    transform: rotate(-3deg) scale(1);
+    opacity: 1;
   }
 }
 @keyframes tap {
   0% {
-    transform: rotate(-6deg) scale(1.08);
+    transform: rotate(-3deg) scale(1.08);
   }
   100% {
-    transform: rotate(-6deg) scale(1);
+    transform: rotate(-3deg) scale(1);
   }
 }
 
@@ -655,13 +655,14 @@ body[data-state="empty"] .then-line {
 .caveat:empty {
   display: none;
 }
+/* The tear-off stub: item number, then the things you can do with the answer */
 .serial {
-  font: 700 1.05rem/1 var(--display);
-  color: var(--green);
-  letter-spacing: 0.12em;
-  margin: 1rem 0 0.9rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--green);
+  font: 700 0.95rem/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--quiet);
+  margin: 1.3rem -1.5rem 1rem;
+  padding: 1rem 1.5rem 0;
+  border-top: 3px dashed var(--ink);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -678,20 +679,19 @@ body[data-busy="true"] .ladder-sec .when-ready {
   transition: opacity 0.15s;
 }
 
-/* Tools: sections of one sheet, divided by engraved rules */
+/* Tools: shelf sections, each opened by a shelf-edge strip */
 .tool {
   padding: 0 0 2.4rem;
 }
 .tool::before {
   content: "";
   display: block;
-  height: 9px;
-  background: url(/img/rule.svg) repeat-x left center;
-  background-size: 48px 9px;
-  margin: 2.2rem 0 1.5rem;
+  height: 3px;
+  background: var(--ink);
+  margin: 2.4rem 0 1.2rem;
 }
 .tool-intro {
-  margin: 0.5rem 0 1.2rem;
+  margin: 0.6rem 0 1.2rem;
   max-width: 38rem;
 }
 .out {
@@ -725,8 +725,8 @@ body[data-busy="true"] .ladder-sec .when-ready {
 .num-wrap .sym {
   position: absolute;
   left: 0.85rem;
-  font-weight: 600;
-  color: var(--green);
+  font-weight: 700;
+  color: var(--ink);
   pointer-events: none;
 }
 .num-wrap .sym-after {
@@ -735,8 +735,11 @@ body[data-busy="true"] .ladder-sec .when-ready {
 }
 .num-wrap input {
   min-width: 11rem;
-  font-size: 1.25rem;
-  padding-left: 2.2rem;
+  font: 800 1.9rem/1.1 var(--display);
+  padding: 0.45rem 0.85rem 0.4rem 2.2rem;
+}
+.num-wrap .sym {
+  font: 800 1.9rem/1 var(--display);
 }
 #growth-input {
   padding-left: 0.85rem;
@@ -758,27 +761,27 @@ input[type="range"] {
   cursor: pointer;
 }
 input[type="range"]::-webkit-slider-runnable-track {
-  height: 3px;
-  background: var(--green);
+  height: 4px;
+  background: var(--ink);
 }
 input[type="range"]::-moz-range-track {
-  height: 3px;
-  background: var(--green);
+  height: 4px;
+  background: var(--ink);
 }
 input[type="range"]::-webkit-slider-thumb {
   appearance: none;
   width: 22px;
   height: 30px;
   margin-top: -13px;
-  background: var(--paper);
-  border: 3px solid var(--green);
+  background: var(--sticker);
+  border: 3px solid var(--ink);
   border-radius: 0;
 }
 input[type="range"]::-moz-range-thumb {
   width: 16px;
   height: 24px;
-  background: var(--paper);
-  border: 3px solid var(--green);
+  background: var(--sticker);
+  border: 3px solid var(--ink);
   border-radius: 0;
 }
 .range-ends {
@@ -788,7 +791,7 @@ input[type="range"]::-moz-range-thumb {
   font-size: 0.9rem;
 }
 
-/* The ladder */
+/* The ladder: today in ink, your price in promo red, things you know as outlines */
 .plot {
   position: relative;
   margin-top: 1.4rem;
@@ -812,7 +815,7 @@ input[type="range"]::-moz-range-thumb {
   left: calc(var(--x) * 100%);
   width: 1px;
   background: var(--line);
-  opacity: 0.55;
+  opacity: 0.6;
 }
 .grid span.major {
   opacity: 1;
@@ -845,12 +848,15 @@ input[type="range"]::-moz-range-thumb {
   display: none;
 }
 .row-value {
-  font: 700 1.1rem/1.2 var(--display);
+  font: 800 1.35rem/1 var(--display);
   white-space: nowrap;
-  color: var(--green);
+  color: var(--ink);
+}
+.row-target .row-value {
+  color: var(--promo);
 }
 .row-mine .row-label {
-  font-weight: 600;
+  font-weight: 700;
 }
 .track {
   position: relative;
@@ -861,14 +867,14 @@ input[type="range"]::-moz-range-thumb {
   height: 100%;
   width: calc(var(--f, 0) * 100%);
   min-width: 3px;
-  background: var(--green);
+  background: var(--ink);
 }
 .row-ref .bar {
-  background: transparent;
-  border: 2px solid var(--green);
+  background: var(--label);
+  border: 2px solid var(--ink);
 }
 .row-target .bar {
-  background: var(--green) url(/img/hatch.svg) repeat;
+  background: var(--promo);
 }
 .rows.grow .bar {
   transition: width 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -881,7 +887,7 @@ input[type="range"]::-moz-range-thumb {
   position: relative;
   height: 2.6rem;
   margin-top: 0.3rem;
-  border-top: 2px solid var(--green);
+  border-top: 3px solid var(--ink);
 }
 .axis .tick {
   position: absolute;
@@ -889,7 +895,7 @@ input[type="range"]::-moz-range-thumb {
   left: calc(var(--x) * 100%);
   width: 1px;
   height: 6px;
-  background: var(--green);
+  background: var(--ink);
 }
 .axis .tick.major {
   height: 11px;
@@ -924,17 +930,18 @@ input[type="range"]::-moz-range-thumb {
   width: 26px;
   height: 12px;
   margin-left: 0.7rem;
-  border: 2px solid var(--green);
-  background: var(--green);
+  border: 2px solid var(--ink);
+  background: var(--ink);
 }
 .key:first-child {
   margin-left: 0;
 }
 .key-target {
-  background: var(--green) url(/img/hatch.svg) repeat;
+  background: var(--promo);
+  border-color: var(--promo);
 }
 .key-ref {
-  background: transparent;
+  background: var(--label);
 }
 .source {
   margin: 1rem 0 0;
@@ -945,23 +952,22 @@ input[type="range"]::-moz-range-thumb {
 /* Not out yet gauge */
 .gauge {
   height: 18px;
-  border: 2px solid var(--green);
+  border: 2px solid var(--ink);
   margin: 0.8rem 0 0.5rem;
   position: relative;
   max-width: 38rem;
+  background: var(--label);
 }
 .gauge-fill {
   display: block;
   height: 100%;
   width: calc(var(--share, 1) * 100%);
-  background: var(--green);
+  background: var(--ink);
 }
 .gauge-rest {
   position: absolute;
   inset: 0 0 0 calc(var(--share, 1) * 100%);
   background: url(/img/hatch.svg) repeat;
-  background-color: var(--wash);
-  opacity: 1;
 }
 .row-gap {
   display: flex;
@@ -974,13 +980,14 @@ input[type="range"]::-moz-range-thumb {
 
 /* Wallet */
 .warning {
-  border: 2px solid var(--oxblood);
+  background: var(--label);
+  border: 3px solid var(--promo);
   padding: 0.8rem 1rem;
   margin: 0 0 1.2rem;
   max-width: 38rem;
 }
 .warning strong {
-  color: var(--oxblood);
+  color: var(--promo);
 }
 .inline {
   display: flex;
@@ -1000,8 +1007,9 @@ input[type="range"]::-moz-range-thumb {
   color: var(--quiet);
 }
 .sorter [aria-pressed="true"] {
-  font-weight: 600;
-  text-decoration-thickness: 3px;
+  font-weight: 700;
+  background: var(--sticker);
+  color: var(--ink);
 }
 table.ledger {
   width: 100%;
@@ -1015,9 +1023,9 @@ table.ledger {
 }
 .ledger th {
   text-align: left;
-  font-weight: 600;
-  color: var(--green);
-  border-bottom: 2px solid var(--green);
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 3px solid var(--ink);
   padding: 0.5rem 0.6rem 0.5rem 0;
 }
 .ledger td {
@@ -1033,7 +1041,7 @@ table.ledger {
   text-align: right;
 }
 .ledger .tok {
-  font-weight: 600;
+  font-weight: 700;
 }
 .ledger .tok small {
   display: block;
@@ -1042,11 +1050,11 @@ table.ledger {
   font-size: 0.85rem;
 }
 .ledger .tier {
-  font-weight: 600;
-  color: var(--green);
+  font-weight: 700;
+  color: var(--ink);
 }
 .ledger .tier.far {
-  color: var(--oxblood);
+  color: var(--promo);
 }
 
 /* Share */
@@ -1055,19 +1063,19 @@ table.ledger {
   width: 100%;
   height: auto;
   aspect-ratio: 1200 / 630;
-  border: 2px solid var(--green);
-  background: var(--paper);
+  border: 2px solid var(--ink);
+  background: var(--shelf);
 }
 
 /* Footer */
 .foot {
-  padding: 1rem 0 3rem;
+  padding: 0 0 3rem;
   color: var(--quiet);
   font-size: 0.95rem;
 }
 .foot .cg {
-  font: 700 1.1rem/1.2 var(--display);
-  color: var(--green);
+  font: 800 1.6rem/1 var(--display);
+  color: var(--ink);
   margin: 1.2rem 0 0.5rem;
 }
 .foot p {
@@ -1083,21 +1091,22 @@ table.ledger {
 }
 .prose h3 {
   font: 700 1.15rem/1.3 var(--sans);
-  color: var(--green);
+  color: var(--ink);
   margin: 1.6rem 0 0.3rem;
 }
 .prose code,
 .formula {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 0.92em;
-  background: var(--wash);
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95em;
+  background: var(--label);
   padding: 0.1em 0.35em;
 }
 .formula {
   display: block;
   padding: 0.7rem 0.9rem;
   margin: 0.6rem 0;
-  border-left: 3px solid var(--green);
+  border-left: 6px solid var(--sticker);
   overflow-x: auto;
 }
 .prose table {
@@ -1112,10 +1121,11 @@ table.ledger {
   vertical-align: top;
   padding: 0.5rem 0.7rem 0.5rem 0;
   border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
 }
 .prose th {
-  border-bottom: 2px solid var(--green);
-  color: var(--green);
+  border-bottom: 3px solid var(--ink);
+  color: var(--ink);
 }
 
 /* Narrow screens */
@@ -1131,11 +1141,13 @@ table.ledger {
     height: auto;
   }
   .note {
-    padding: 1.4rem 1.15rem 1.2rem;
+    padding: 1.3rem 1.1rem 1.2rem;
   }
-  .rosette-slot {
-    left: -2rem;
-    top: -1.2rem;
+  .serial {
+    margin-left: -1.1rem;
+    margin-right: -1.1rem;
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
   }
   .opt-meta {
     display: none;
@@ -1152,7 +1164,7 @@ table.ledger {
     left: -9999px;
   }
   .ledger tr {
-    border-bottom: 1px solid var(--green);
+    border-bottom: 1px solid var(--ink);
     padding: 0.7rem 0;
   }
   .ledger td {
