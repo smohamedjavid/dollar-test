@@ -8,6 +8,17 @@ Built for the CoinGecko x Superteam Long Tail hackathon, Consumer track.
 
 Data by CoinGecko API.
 
+<!-- LEAD: fill these two lines before submitting
+Live site: (link)
+Video, 3 minutes: (link)
+-->
+
+![Can Bonk reach $1? It would have to be bigger than all the gold ever mined](docs/answer.png)
+
+| The ladder, each step ten times bigger | The picture people share |
+|---|---|
+| ![Ladder](docs/ladder.png) | ![Share picture](docs/share.png) |
+
 ## Who it is for
 
 Someone new to crypto who holds or is eyeing a coin priced at a fraction of a cent, and believes "it's cheap, so it can go to $1." The page says, in plain words, what that would take. A price on its own says nothing about size. Price times the number of coins does.
