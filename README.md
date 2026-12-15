@@ -8,10 +8,8 @@ Built for the CoinGecko x Superteam Long Tail hackathon, Consumer track.
 
 Data by CoinGecko API.
 
-<!-- LEAD: fill these two lines before submitting
-Live site: (link)
-Video, 3 minutes: (link)
--->
+**Live:** https://can-it-hit-a-dollar.vercel.app
+<!-- VIDEO: (link) -->
 
 ![Can Bonk reach $1? It would have to be bigger than all the gold ever mined](docs/answer.png)
 
