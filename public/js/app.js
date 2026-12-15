@@ -65,7 +65,46 @@ function say(el, text, bad = false) {
   el.classList.toggle('bad', !!bad);
 }
 
+// ---------- the specimen ----------
+
+// Before a coin is picked the note carries a worked example, the way a bank prints a specimen:
+// a real answer, from live numbers, for a coin most people have heard of.
+const SPECIMEN_COIN = 'bonk';
+const SPECIMEN_PLAIN = 'Pick a coin and this space turns into the answer: one number, one stamp, one sentence.';
+let specimen = null;
+
+async function loadSpecimen() {
+  const cur = S.cur;
+  if (specimen && specimen.cur === cur) return;
+  try {
+    const [refs, raw] = await Promise.all([loadRefs(cur), api.coin(SPECIMEN_COIN)]);
+    const coin = coinFromDetail(raw, cur);
+    const ev = evaluate({ coin, target: 1, refs, cur });
+    if (S.coin || S.cur !== cur || ev.already) return;
+    specimen = { cur };
+    $('specimen-target').textContent = F.money(ev.size, cur);
+    $('specimen-num').classList.add('long');
+    replaceKids(
+      $('specimen-text'),
+      h(
+        'span',
+        {},
+        'A specimen, worked out just now. ',
+        ev.sentence,
+        ' ',
+        h('button', { type: 'button', class: 'linklike', 'data-coin': SPECIMEN_COIN }, `See the whole test for ${coin.name}`),
+        ', or type your own coin above.',
+      ),
+    );
+  } catch {
+    /* the plain note stays */
+  }
+}
+
 // ---------- loading a coin ----------
+
+// A wrapped coin is a copy used inside apps. Its own size is only the wrapped part, so an address test uses the real coin.
+const UNWRAP = { 'wrapped-solana': 'solana' };
 
 async function loadCoinFor(key, cur, refsPromise) {
   if (isSolanaAddress(key)) {
@@ -73,8 +112,11 @@ async function loadCoinFor(key, cur, refsPromise) {
     const id = raw && raw.data && raw.data.attributes && raw.data.attributes.coingecko_coin_id;
     if (id) {
       try {
-        const c = coinFromDetail(await api.coin(id), cur);
+        const c = coinFromDetail(await api.coin(UNWRAP[id] || id), cur);
         c.address = key;
+        if (UNWRAP[id]) {
+          c.notes.unshift(`That address is the wrapped form of ${c.name}, the one apps on Solana use. This is the test for ${c.name} itself.`);
+        }
         return c;
       } catch {
         /* fall back to the onchain figures below */
@@ -87,7 +129,9 @@ async function loadCoinFor(key, cur, refsPromise) {
     }
     return coinFromOnchain(raw, refs.usdRate);
   }
-  return coinFromDetail(await api.coin(key), cur);
+  const c = coinFromDetail(await api.coin(key), cur);
+  if (UNWRAP[key]) c.notes.unshift('This counts only the wrapped coins, a small part of the whole. Search for Solana to test all of it.');
+  return c;
 }
 
 async function load({ animate = true } = {}) {
@@ -98,6 +142,7 @@ async function load({ animate = true } = {}) {
     setBusy(false);
     setState('empty');
     document.title = 'Dollar Test';
+    loadSpecimen();
     return;
   }
   const first = document.body.dataset.state !== 'ready';
@@ -116,6 +161,8 @@ async function load({ animate = true } = {}) {
     const newCoin = lastCoinKey !== coin.key + S.cur;
     lastCoinKey = coin.key + S.cur;
     fitDomainForCoin();
+    // The chart and the comparison start loading before the page is redrawn, and they read the answer.
+    M.ev = evaluate({ coin, target: target(), refs, cur: S.cur, cap: basisCap() });
     morph(() => {
       setBusy(false);
       setState('ready');
@@ -226,7 +273,12 @@ function syncCurrencyUI() {
   $('target-input').classList.toggle('long', info.symbol.length > 1);
   const t = M.coin ? target() : 1;
   $('h-target').textContent = F.target(t, S.cur);
-  $('specimen-target').textContent = F.target(1, S.cur);
+  if (!specimen || specimen.cur !== S.cur) {
+    specimen = null;
+    $('specimen-target').textContent = F.target(1, S.cur);
+    $('specimen-num').classList.remove('long');
+    $('specimen-text').textContent = SPECIMEN_PLAIN;
+  }
 }
 
 function syncTargetUI({ keepField = false, keepSlider = false } = {}) {
@@ -424,6 +476,7 @@ function renderUnreleased() {
 
 function renderBurn() {
   const { coin, ev } = M;
+  if (!coin || !ev) return;
   const cur = S.cur;
   const t = target();
   const tgt = F.target(t, cur);
@@ -449,6 +502,7 @@ function renderBurn() {
 
 function renderTime() {
   const { coin, ev } = M;
+  if (!coin || !ev) return;
   const t = target();
   const tgt = F.target(t, S.cur);
   const out = $('time-out');
@@ -467,7 +521,7 @@ function renderTime() {
 
 function renderBest() {
   const out = $('best-out');
-  if (!M.coin) return;
+  if (!M.coin || !M.ev) return;
   const { ev } = M;
   const tgt = F.target(target(), S.cur);
   if (M.chartState === 'idle' || M.chartState === 'loading') {
@@ -665,6 +719,10 @@ function renderWallet() {
     h('button', { type: 'button', class: 'linklike', 'aria-pressed': String(wallet.order === order), onclick: () => ((wallet.order = order), renderWallet()) }, text);
   const sorter = h('p', { class: 'sorter' }, 'Tokens sorted by distance from the target: ', sortBtn('near', 'closest first'), ' ', sortBtn('far', 'furthest first'));
   const bits = [`${rows.length} token${rows.length === 1 ? '' : 's'} tested`];
+  if (d.pegged && d.pegged.length) {
+    const names = d.pegged.slice(0, 4).join(', ');
+    bits.push(`${d.pegged.length === 1 ? 'one token' : `${d.pegged.length} tokens`} made to stay at one dollar (${names}), so there is nothing to test`);
+  }
   if (d.unpriced) bits.push(`${d.unpriced} without a price we could find (often collectibles, or tokens nobody trades)`);
   if (d.truncated) bits.push('this wallet holds more than we check, so some are left out');
   if (d.failedChunks) bits.push('some prices did not load, so the list may be short');
@@ -751,7 +809,7 @@ function wireTargetControls() {
     if (!M.coin) return;
     const v = F.parseAmount(field.value);
     if (!Number.isFinite(v) || v <= 0 || v > MAX_TARGET || v < MIN_TARGET) {
-      say(hint, '');
+      say(hint, 'That was not a price we can use, so the last one is back. Type a number, like 0.01.');
       syncTargetUI();
     } else {
       field.value = F.plainNumber(v, 6);

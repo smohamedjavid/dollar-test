@@ -97,3 +97,14 @@ test('wallet check: SOL first, unlisted tokens tested, every row links to its fu
   assert.equal(brok.coin.source, 'onchain');
   assert.equal(d.unpriced, 1);
 });
+
+test('a token priced within two cents of one dollar is treated as pegged, others are not', async () => {
+  const { isPegged } = await import('../public/js/wallet.js');
+  assert.equal(isPegged(1), true);
+  assert.equal(isPegged(0.9993), true);
+  assert.equal(isPegged(1.02), true);
+  assert.equal(isPegged(0.97), false);
+  assert.equal(isPegged(1.031), false);
+  assert.equal(isPegged(0.0000018), false);
+  assert.equal(isPegged(NaN), false);
+});

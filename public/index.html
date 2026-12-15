@@ -73,8 +73,8 @@
       <div id="answer" class="answer" aria-busy="false">
         <div class="when-empty specimen">
           <div class="rosette-slot" id="specimen-rosette" aria-hidden="true"></div>
-          <p class="specimen-num" aria-hidden="true"><span id="specimen-target">$1</span></p>
-          <p>Pick a coin and this space turns into the answer: one number, one stamp, one sentence. Nothing here is a forecast. It is arithmetic on public numbers.</p>
+          <p class="specimen-num" id="specimen-num" aria-hidden="true"><span id="specimen-target">$1</span></p>
+          <p id="specimen-text">Pick a coin and this space turns into the answer: one number, one stamp, one sentence.</p>
         </div>
 
         <div class="when-loading" aria-label="Loading the answer">
@@ -115,6 +115,7 @@
           <p class="hint" id="copy-hint" role="status"></p>
         </article>
       </div>
+      <p class="then-line">With a coin picked you can name your own price, see it on a ladder next to gold and Bitcoin, work out the burn and the years it would take, and save a picture of the answer.</p>
     </section>
 
     <section id="price" class="tool when-coin" aria-labelledby="h-price">
@@ -133,7 +134,6 @@
         <div class="range-ends" aria-hidden="true"><span id="range-lo"></span><span id="range-hi"></span></div>
         <p id="target-hint" class="hint" role="status"></p>
       </div>
-      <p class="when-empty quiet">Pick a coin above first.</p>
     </section>
 
     <section id="ladder-sec" class="tool ladder-sec when-coin" aria-labelledby="h-ladder">
@@ -154,7 +154,6 @@
         <p class="hint" id="ladder-note" role="status"></p>
         <p class="source">Data by CoinGecko API. Gold and money are estimates; <a href="/methods#estimates">see how they are made</a>.</p>
       </div>
-      <p class="when-empty quiet">Pick a coin above first.</p>
     </section>
 
     <section id="like" class="tool when-coin" aria-labelledby="h-like">
@@ -174,7 +173,6 @@
           <button type="button" class="linklike" data-like="dogecoin">Dogecoin</button>.</p>
         <div class="out" id="like-out" aria-live="polite"></div>
       </div>
-      <p class="when-empty quiet">Pick a coin above first.</p>
     </section>
 
     <section id="unreleased" class="tool when-coin" aria-labelledby="h-unreleased">
@@ -183,7 +181,6 @@
       <div class="when-ready">
         <div class="out" id="unreleased-out"></div>
       </div>
-      <p class="when-empty quiet">Pick a coin above first.</p>
     </section>
 
     <section id="burn" class="tool when-coin" aria-labelledby="h-burn">
@@ -192,7 +189,6 @@
       <div class="when-ready">
         <div class="out" id="burn-out"></div>
       </div>
-      <p class="when-empty quiet">Pick a coin above first.</p>
     </section>
 
     <section id="time" class="tool when-coin" aria-labelledby="h-time">
@@ -215,7 +211,6 @@
         <div class="out" id="time-out"></div>
         <div class="out" id="best-out"></div>
       </div>
-      <p class="when-empty quiet">Pick a coin above first.</p>
     </section>
 
     <section id="wallet" class="tool" aria-labelledby="h-wallet">
@@ -245,7 +240,6 @@
         </p>
         <p id="share-hint" class="hint" role="status"></p>
       </div>
-      <p class="when-empty quiet">Pick a coin above first.</p>
     </section>
   </main>
 

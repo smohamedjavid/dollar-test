@@ -448,6 +448,24 @@ body[data-state="error"] .when-coin .when-empty {
   margin: 0;
   max-width: 34rem;
 }
+.specimen-num.long {
+  font-size: clamp(2.4rem, 10.5vw, 5.5rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+/* Before a coin is picked the tools have nothing to work on, so they wait off the page. */
+body[data-state="empty"] .tool.when-coin {
+  display: none;
+}
+.then-line {
+  display: none;
+  margin: 1rem 0 0;
+  color: var(--quiet);
+  max-width: 34rem;
+}
+body[data-state="empty"] .then-line {
+  display: block;
+}
 
 .problem {
   border: 2px solid var(--oxblood);

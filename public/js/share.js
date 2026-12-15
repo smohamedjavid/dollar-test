@@ -116,7 +116,8 @@ export async function drawCard(canvas, data) {
   ctx.fillText(title, left, 176);
 
   const num = ev.already ? F.money(coin.cap, cur) : F.money(ev.size, cur);
-  fitFont(ctx, num, 500, DISPLAY, 740, 150, 60);
+  // Kept clear of the stamp, which sits in the rosette on the right.
+  fitFont(ctx, num, 500, DISPLAY, 620, 150, 60);
   ctx.fillStyle = GREEN;
   ctx.fillText(num, left, 320);
 
@@ -133,9 +134,9 @@ export async function drawCard(canvas, data) {
   const lines = wrap(ctx, ev.sentence, 700).slice(0, 4);
   lines.forEach((l, i) => ctx.fillText(l, left, 420 + i * 36));
 
-  // The stamp
+  // The stamp, pressed onto the rosette like a seal, away from every line of text
   ctx.save();
-  ctx.translate(W - 290, 395);
+  ctx.translate(W - 250, 250);
   ctx.rotate((-6 * Math.PI) / 180);
   ctx.font = `600 40px ${SANS}`;
   const sw = Math.min(ctx.measureText(ev.stamp).width + 44, 430);

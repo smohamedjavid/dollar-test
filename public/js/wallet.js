@@ -29,10 +29,15 @@ export async function checkWallet(address, cur) {
   }
 
   const rows = [];
+  const pegged = [];
   for (const t of attrs) {
     const addr = t.attributes.address;
     try {
       const coin = coinFromOnchain({ data: t }, refs.usdRate);
+      if (isPegged(coin.price / refs.usdRate)) {
+        pegged.push(coin.symbol || coin.name);
+        continue;
+      }
       const target = defaultTarget(coin.price);
       const ev = evaluate({ coin, target, refs, cur });
       const amount = Number(held.get(addr));
@@ -52,11 +57,17 @@ export async function checkWallet(address, cur) {
   return {
     solRow,
     rows,
-    unpriced: Math.max(0, mints.length - rows.length),
+    pegged,
+    unpriced: Math.max(0, mints.length - rows.length - pegged.length),
     total: wallet.total || mints.length,
     truncated: !!wallet.truncated,
     failedChunks,
   };
+}
+
+// A token made to stay at one US dollar has nothing to test: its price is the point.
+export function isPegged(priceUsd) {
+  return Number.isFinite(priceUsd) && priceUsd >= 0.98 && priceUsd <= 1.02;
 }
 
 export function sortRows(rows, order) {

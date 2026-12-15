@@ -110,7 +110,7 @@ export function describeError(err, what = 'that') {
     case 'rpc_busy':
       return {
         title: 'Too many lookups at once',
-        body: 'The data service limits how fast we can ask. Wait about twenty seconds, then try again.',
+        body: 'The data service limits how fast we can ask. Wait a minute, then try again. If it still says this, the limit for the hour is used up and it is best to come back later.',
       };
     case 'not_found':
       if (what === 'that address') {
