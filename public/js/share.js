@@ -147,12 +147,12 @@ export async function drawCard(canvas, data) {
   // the price itself
   ctx.fillStyle = QUIET;
   ctx.font = `700 27px ${SANS}`;
-  ctx.fillText(ev.already ? `All of ${coin.name} together is worth` : `At ${data.targetText}, all of ${coin.name} together would be worth`, left, 212);
+  ctx.fillText(ev.already ? `All of ${coin.name} together is worth` : `At ${data.targetText}, all of ${coin.name} together would be worth`, left, 216);
 
   const num = ev.already ? F.money(coin.cap, cur) : F.money(ev.size, cur);
   ctx.fillStyle = PROMO;
-  fitFont(ctx, num, 900, DISPLAY, 560, 172, 70);
-  ctx.fillText(num, left, 352);
+  fitFont(ctx, num, 900, DISPLAY, 560, 136, 70);
+  ctx.fillText(num, left, 348);
 
   // the verdict sticker, stuck on at an angle, inside the right margin
   ctx.save();
