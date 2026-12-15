@@ -112,20 +112,28 @@ export async function drawCard(canvas, data) {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
 
+  // layout grid: one margin (left..right), rows hang off fixed baselines
+  const right = W - left;
+  const TOP = 138; // logo centre
+  const tearY = 512; // the dashed tear line
+  const footY = 566; // footer baseline
+  const rowH = 44; // comparison table row height
+  const tableTop = 348;
+  const lastBase = tableTop + rowH * 3 - 11; // baseline of the last table row, shared with the paragraph
+
   // who: logo and the question
   let titleX = left;
   if (logo) {
     const r = 40;
     const cx = left + r;
-    const cy = 150;
     ctx.save();
     ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.arc(cx, TOP, r, 0, Math.PI * 2);
     ctx.clip();
-    ctx.drawImage(logo, cx - r, cy - r, r * 2, r * 2);
+    ctx.drawImage(logo, cx - r, TOP - r, r * 2, r * 2);
     ctx.restore();
     ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.arc(cx, TOP, r, 0, Math.PI * 2);
     ctx.strokeStyle = INK;
     ctx.lineWidth = 4;
     ctx.stroke();
@@ -133,26 +141,26 @@ export async function drawCard(canvas, data) {
   }
   const title = `Can ${coin.name} reach ${data.targetText}?`;
   ctx.fillStyle = INK;
-  fitFont(ctx, title, 800, DISPLAY, W - 96 - titleX, 84, 36);
-  ctx.fillText(title, titleX, 176);
+  fitFont(ctx, title, 800, DISPLAY, right - titleX, 84, 36);
+  ctx.fillText(title, titleX, 164);
 
   // the price itself
   ctx.fillStyle = QUIET;
   ctx.font = `700 27px ${SANS}`;
-  ctx.fillText(ev.already ? `All of ${coin.name} together is worth` : `At ${data.targetText}, all of ${coin.name} together would be worth`, left, 244);
+  ctx.fillText(ev.already ? `All of ${coin.name} together is worth` : `At ${data.targetText}, all of ${coin.name} together would be worth`, left, 212);
 
   const num = ev.already ? F.money(coin.cap, cur) : F.money(ev.size, cur);
   ctx.fillStyle = PROMO;
-  fitFont(ctx, num, 900, DISPLAY, 590, 190, 70);
-  ctx.fillText(num, left, 392);
+  fitFont(ctx, num, 900, DISPLAY, 560, 172, 70);
+  ctx.fillText(num, left, 352);
 
-  // the verdict sticker, stuck on at an angle
+  // the verdict sticker, stuck on at an angle, inside the right margin
   ctx.save();
-  ctx.translate(W - 250, 312);
-  ctx.rotate((-5 * Math.PI) / 180);
-  const size = fitFont(ctx, ev.stamp, 800, DISPLAY, 340, 72, 30);
+  const size = fitFont(ctx, ev.stamp, 800, DISPLAY, 340, 64, 30);
   const sw = ctx.measureText(ev.stamp).width + 64;
-  const sh = size + 40;
+  const sh = size + 36;
+  ctx.translate(right - sw / 2 - 8, 268);
+  ctx.rotate((-5 * Math.PI) / 180);
   ctx.fillStyle = 'rgba(21,33,59,0.18)';
   ctx.fillRect(-sw / 2 + 5, -sh / 2 + 6, sw, sh);
   ctx.fillStyle = STICKER;
@@ -165,54 +173,63 @@ export async function drawCard(canvas, data) {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
 
-  // the sentence, then the comparison lines
+  // the sentence: up to three lines, last line on the table's last baseline
   ctx.fillStyle = INK;
-  ctx.font = `400 25px ${SANS}`;
-  const lines = wrap(ctx, ev.sentence, 560).slice(0, 4);
-  lines.forEach((l, i) => ctx.fillText(l, left, 440 + i * 32));
+  let fs = 25;
+  let lines;
+  for (;;) {
+    ctx.font = `400 ${fs}px ${SANS}`;
+    lines = wrap(ctx, ev.sentence, 570);
+    if (lines.length <= 3 || fs <= 21) break;
+    fs -= 1;
+  }
+  lines = lines.slice(0, 3);
+  lines.forEach((l, i) => ctx.fillText(l, left, lastBase - 64 + i * 32));
 
+  // the comparison table: 44px rows, text centred between the rules
   const rows = (data.rows || []).slice(0, 3);
-  const rx = 700;
-  const rw = W - 96 - rx;
+  const rx = 680;
+  const rw = right - rx;
   rows.forEach((r, i) => {
-    const y = 436 + i * 40;
+    const base = tableTop + i * rowH + rowH - 11;
+    ctx.font = `800 32px ${DISPLAY}`;
+    const vw = ctx.measureText(r.value).width;
+    ctx.fillStyle = r.target ? PROMO : INK;
+    ctx.textAlign = 'right';
+    ctx.fillText(r.value, right, base);
     ctx.font = `${r.target ? 700 : 400} 21px ${SANS}`;
     ctx.fillStyle = INK;
     ctx.textAlign = 'left';
-    let label = r.label.replace(' (estimate)', '');
-    while (ctx.measureText(label).width > rw * 0.56 && label.length > 6) label = label.slice(0, -2);
-    if (label !== r.label.replace(' (estimate)', '')) label = `${label.trim()}…`;
-    ctx.fillText(label, rx, y);
-    ctx.font = `800 32px ${DISPLAY}`;
-    ctx.fillStyle = r.target ? PROMO : INK;
-    ctx.textAlign = 'right';
-    ctx.fillText(r.value, rx + rw, y + 2);
+    const full = r.label.replace(' (estimate)', '');
+    let label = full;
+    while (ctx.measureText(label).width > rw - vw - 32 && label.length > 6) label = label.slice(0, -2);
+    if (label !== full) label = `${label.trim()}…`;
+    ctx.fillText(label, rx, base);
     ctx.strokeStyle = LINE;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(rx, y + 12);
-    ctx.lineTo(rx + rw, y + 12);
+    ctx.moveTo(rx, tableTop + (i + 1) * rowH);
+    ctx.lineTo(right, tableTop + (i + 1) * rowH);
     ctx.stroke();
   });
   ctx.textAlign = 'left';
 
   // the tear-off stub
-  const stubY = H - 92;
   ctx.strokeStyle = INK;
   ctx.lineWidth = 3;
   ctx.setLineDash([14, 10]);
   ctx.beginPath();
-  ctx.moveTo(tx, stubY);
-  ctx.lineTo(tx + tw, stubY);
+  ctx.moveTo(tx, tearY);
+  ctx.lineTo(tx + tw, tearY);
   ctx.stroke();
   ctx.setLineDash([]);
 
   ctx.fillStyle = QUIET;
   ctx.font = `700 22px ${SANS}`;
-  ctx.fillText('Dollar Test', left, H - 44);
+  ctx.fillText('Dollar Test', left, footY);
   ctx.font = `400 22px ${SANS}`;
   ctx.textAlign = 'right';
-  ctx.fillText(`Data by CoinGecko API${data.host ? `  |  ${data.host}` : ''}`, W - left, H - 44);
+  ctx.fillText(`Data by CoinGecko API${data.host ? `  |  ${data.host}` : ''}`, right, footY);
   ctx.textAlign = 'left';
 }
 
